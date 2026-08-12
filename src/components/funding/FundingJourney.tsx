@@ -86,11 +86,11 @@ const principles = [
 
 export function FundingJourney() {
   return (
-    <section className="relative overflow-hidden bg-white px-5 py-16 sm:px-8 sm:py-20">
+    <section className="site-section bg-white">
       <div className="pointer-events-none absolute -right-32 bottom-20 h-72 w-72 rounded-full bg-green/8 blur-3xl" />
 
-      <div className="relative mx-auto max-w-6xl">
-        <div className="mx-auto max-w-2xl text-center">
+      <div className="site-container">
+        <div className="site-heading">
           <SectionEyebrow>Get started</SectionEyebrow>
           <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
             Funded in four simple steps
@@ -106,7 +106,7 @@ export function FundingJourney() {
             className="pointer-events-none absolute left-[12.5%] right-[12.5%] top-10 hidden h-0.5 bg-gradient-to-r from-cyan/30 via-orange/30 via-pink/30 to-green/30 lg:block"
             aria-hidden
           />
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
           {steps.map((item) => (
             <div
               key={item.step}
@@ -137,7 +137,7 @@ export function FundingJourney() {
           </div>
         </div>
 
-        <div className="mt-16 grid gap-4 sm:grid-cols-3">
+        <div className="mt-14 grid gap-4 sm:grid-cols-3 sm:gap-5">
           {principles.map((item) => (
             <div
               key={item.title}

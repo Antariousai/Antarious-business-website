@@ -1,6 +1,6 @@
 export function WorkingCapitalMock() {
   return (
-    <div className="mt-4 rounded-xl border border-black/8 bg-white p-3 shadow-sm">
+    <div className="funding-solution-mock mt-4 rounded-xl border border-black/8 bg-white p-3 shadow-sm dark:border-white/10 dark:bg-[#0a1018]">
       <div className="flex items-end justify-between gap-1.5 h-16">
         {[40, 65, 50, 80, 70, 95].map((h, i) => (
           <div
@@ -17,7 +17,7 @@ export function WorkingCapitalMock() {
 
 export function InvoiceMock() {
   return (
-    <div className="relative mt-4 rounded-xl border border-black/8 bg-white p-3 shadow-sm">
+    <div className="funding-solution-mock relative mt-4 rounded-xl border border-black/8 bg-white p-3 shadow-sm dark:border-white/10 dark:bg-[#0a1018]">
       <div className="flex items-center justify-between">
         <div>
           <p className="text-[10px] text-muted-light">Invoice #1042</p>
@@ -37,7 +37,7 @@ export function InvoiceMock() {
 
 export function GrowthMock() {
   return (
-    <div className="mt-4 rounded-xl border border-black/8 bg-white p-3 shadow-sm">
+    <div className="funding-solution-mock mt-4 rounded-xl border border-black/8 bg-white p-3 shadow-sm dark:border-white/10 dark:bg-[#0a1018]">
       <svg viewBox="0 0 120 48" className="h-12 w-full" aria-hidden>
         <polyline
           points="0,40 20,35 40,28 60,22 80,14 100,8 120,4"

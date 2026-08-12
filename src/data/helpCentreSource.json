@@ -1,0 +1,2097 @@
+{
+  "CATEGORIES": {
+    "approvals": {
+      "name": "Approvals",
+      "color": "var(--gold)",
+      "tint": "rgba(185,142,46,.10)",
+      "icon": "AP",
+      "desc": "Approve, edit, revise, or reject — how Freya waits for you before anything goes out."
+    },
+    "freya": {
+      "name": "Freya & Home",
+      "color": "var(--teal)",
+      "tint": "rgba(15,118,110,.10)",
+      "icon": "FR",
+      "desc": "How Freya works, what Home shows, and how specialists support Posts, Messages, Customers, and Money."
+    },
+    "posts": {
+      "name": "Posts",
+      "color": "var(--sky)",
+      "tint": "rgba(3,105,161,.10)",
+      "icon": "PO",
+      "desc": "Captions, templates, campaigns, scheduling, and publish gates."
+    },
+    "messages": {
+      "name": "Messages",
+      "color": "var(--violet)",
+      "tint": "rgba(91,33,182,.10)",
+      "icon": "MS",
+      "desc": "Inbox drafts, channel replies, and Send approval."
+    },
+    "customers": {
+      "name": "Customers",
+      "color": "var(--coral)",
+      "tint": "rgba(185,28,28,.10)",
+      "icon": "CU",
+      "desc": "People, deals, follow-ups, and pipeline hygiene."
+    },
+    "money": {
+      "name": "Money",
+      "color": "var(--navy)",
+      "tint": "rgba(31,78,121,.10)",
+      "icon": "MN",
+      "desc": "Invoices, reminders, cash follow-ups, and funding readiness."
+    },
+    "trust": {
+      "name": "Trust",
+      "color": "var(--gold-deep)",
+      "tint": "rgba(142,106,30,.10)",
+      "icon": "TR",
+      "desc": "Audit trail, roles, security, and privacy for your workspace."
+    },
+    "account": {
+      "name": "Account",
+      "color": "var(--emerald)",
+      "tint": "rgba(4,120,87,.10)",
+      "icon": "AC",
+      "desc": "Workspace setup, channels, seats, billing, and support."
+    }
+  },
+  "ROLES": {
+    "owner": {
+      "name": "Owner",
+      "color": "var(--gold)"
+    },
+    "marketing": {
+      "name": "Marketing",
+      "color": "var(--teal)"
+    },
+    "sales": {
+      "name": "Sales",
+      "color": "var(--sky)"
+    },
+    "finance": {
+      "name": "Finance",
+      "color": "var(--violet)"
+    }
+  },
+  "JOURNEYS": {
+    "getting-started": {
+      "name": "Getting started"
+    },
+    "daily-ops": {
+      "name": "Daily operations"
+    },
+    "scaling": {
+      "name": "Scaling up"
+    },
+    "troubleshooting": {
+      "name": "Troubleshooting"
+    },
+    "reference": {
+      "name": "Reference"
+    }
+  },
+  "ARTICLES": [
+    {
+      "slug": "appr-overview",
+      "title": "How approvals work in Antarious AI",
+      "category": "approvals",
+      "roles": [
+        "owner",
+        "marketing",
+        "sales",
+        "finance"
+      ],
+      "journey": "getting-started",
+      "summary": "Freya prepares the work. A named human must approve before any post, reply, outreach, or money reminder leaves your business.",
+      "body": [
+        "Antarious AI is built so Freya never sends customer-facing or money-moving actions on her own. She drafts posts, replies, follow-ups, and reminders, then pauses at an approval gate.",
+        "Each approval package shows what Freya prepared, why it surfaced, which channel or customer it targets, and any risk flags. You can approve as-is, approve with edits, request a revision, or reject with a reason.",
+        "Pending never becomes auto-send. If you leave an item waiting, it stays waiting. That is how accountability stays with you — not with a silent timeout."
+      ],
+      "bullets": [
+        "External actions always need a human: publish, Send, outreach, invoice reminders.",
+        "Approve with edits keeps your exact wording on the record.",
+        "Reject with a short note so Freya improves the next draft.",
+        "Home is usually where pending approvals collect first."
+      ],
+      "related": [
+        "appr-queue",
+        "appr-modes",
+        "appr-pending",
+        "trust-audit"
+      ]
+    },
+    {
+      "slug": "appr-modes",
+      "title": "Approve, edit, revise, or reject",
+      "category": "approvals",
+      "roles": [
+        "owner",
+        "marketing",
+        "sales",
+        "finance"
+      ],
+      "journey": "daily-ops",
+      "summary": "Four clear outcomes keep Freya fast and you accountable.",
+      "body": [
+        "Approve — Freya executes exactly as prepared (publish, send, or release the reminder).",
+        "Approve with edits — you change the copy, timing, or details; Freya executes your version. The audit trail records what you signed off.",
+        "Request revision — Freya re-drafts with your instructions. Nothing goes out until you approve a later version.",
+        "Reject — cancel the action and log why. Use this when the angle, claim, or customer match is wrong."
+      ],
+      "bullets": [
+        "Prefer edit when the idea is right and wording is off.",
+        "Prefer revise when structure or facts need a fresh draft.",
+        "Prefer reject when the action should not happen at all.",
+        "Never look for a bypass that removes the gate."
+      ],
+      "related": [
+        "appr-overview",
+        "appr-queue",
+        "posts-tone",
+        "messages-send"
+      ]
+    },
+    {
+      "slug": "appr-queue",
+      "title": "Working the Home approval queue",
+      "category": "approvals",
+      "roles": [
+        "owner",
+        "marketing",
+        "sales",
+        "finance"
+      ],
+      "journey": "daily-ops",
+      "summary": "Home is your morning command centre — clear what needs you without living in five apps.",
+      "body": [
+        "Open Home to see posts waiting, replies ready, pipeline follow-ups, and money drafts that need a human.",
+        "Work top items first: read the full package, then approve, edit, revise, or reject. Do not approve from a title alone.",
+        "Clear stale pendings deliberately. A noisy Home usually means Freya is preparing more than you are deciding — tighten brand baseline or which action types she prepares.",
+        "An empty Home can be healthy: Freya has nothing waiting. It is not automatically a bug."
+      ],
+      "bullets": [
+        "Use Home every morning before diving into Posts or Messages.",
+        "Leave intentional pendings only when you truly need more info.",
+        "Split money approvals from social approvals with roles when needed.",
+        "Check channel connection status if an approved send fails."
+      ],
+      "related": [
+        "appr-overview",
+        "freya-home",
+        "appr-pending",
+        "channels-disconnect"
+      ]
+    },
+    {
+      "slug": "appr-pending",
+      "title": "Why pending never means auto-send",
+      "category": "approvals",
+      "roles": [
+        "owner",
+        "marketing",
+        "sales",
+        "finance"
+      ],
+      "journey": "troubleshooting",
+      "summary": "If nothing is going out, check Home first — Freya is usually waiting for you.",
+      "body": [
+        "Approve-before-execute is structural in Antarious AI. Waiting does not convert a pending item into a published post or sent reply.",
+        "When customers say “nothing is sending,” the usual answer is correct behaviour: open Home, find the pending package, and decide.",
+        "Also confirm the channel is still connected and that your role includes approval authority for that action type.",
+        "If you approved and still see no delivery, re-check the channel status, then contact support with the workspace name and what you approved."
+      ],
+      "bullets": [
+        "Pending ≠ scheduled auto-publish without approval.",
+        "Disconnected channels pause dependent sends.",
+        "Wrong role = you can see drafts but cannot approve.",
+        "Audit trail shows whether an approval actually happened."
+      ],
+      "related": [
+        "appr-queue",
+        "channels-disconnect",
+        "roles-overview",
+        "trust-audit"
+      ]
+    },
+    {
+      "slug": "appr-risk",
+      "title": "Reading risk flags before you approve",
+      "category": "approvals",
+      "roles": [
+        "owner",
+        "marketing",
+        "finance"
+      ],
+      "journey": "daily-ops",
+      "summary": "Flags highlight stakes — claims, tone, money amounts, or sensitive customers.",
+      "body": [
+        "Freya may attach risk or care flags when a draft mentions prices, strong claims, overdue balances, or heated threads.",
+        "Open the full package. If a flag matches a real concern, edit or request a revision instead of rushing Approve.",
+        "Money reminders and angry customer threads deserve slower review than routine captions.",
+        "Approving despite a flag is still your decision — the audit trail will show you authorised that version."
+      ],
+      "bullets": [
+        "Never approve money amounts you have not verified.",
+        "Edit aggressive reminder tone before release.",
+        "Reject invented offers Freya should not invent again.",
+        "Update brand baseline when the same flag keeps firing for good reason."
+      ],
+      "related": [
+        "appr-modes",
+        "money-reminders",
+        "messages-sensitive",
+        "posts-tone"
+      ]
+    },
+    {
+      "slug": "appr-delegate",
+      "title": "Delegating approvals when you are away",
+      "category": "approvals",
+      "roles": [
+        "owner"
+      ],
+      "journey": "scaling",
+      "summary": "Hand off approval authority with roles — not shared passwords.",
+      "body": [
+        "Invite a teammate and assign a role that includes the approval types they should cover (posts, messages, money, or a subset).",
+        "Tell them which Home items to prioritise while you are gone.",
+        "When you return, skim the audit trail for what they approved.",
+        "Revoke or narrow the role when the coverage window ends."
+      ],
+      "bullets": [
+        "Do not share login credentials to “cover” approvals.",
+        "Keep money approval with finance/owner unless you intentionally share it.",
+        "Temporary coverage still leaves a named human on each send.",
+        "Review roles after every hire or contractor change."
+      ],
+      "related": [
+        "roles-overview",
+        "roles-assign",
+        "trust-audit",
+        "account-seats"
+      ]
+    },
+    {
+      "slug": "appr-wrong",
+      "title": "I approved the wrong thing — what now?",
+      "category": "approvals",
+      "roles": [
+        "owner",
+        "marketing",
+        "sales",
+        "finance"
+      ],
+      "journey": "troubleshooting",
+      "summary": "Stop related drafts, correct the live channel if needed, then tighten who can approve next time.",
+      "body": [
+        "If a wrong post went live, use the social network’s tools to unpublish or correct it, and reject or revise any related queued drafts.",
+        "If a wrong reply or reminder went out, send a human follow-up if needed and note the incident for your team.",
+        "Open the audit trail to see exactly which version was approved and by whom.",
+        "Tighten roles or brand baseline so the same package is less likely to be approved casually again."
+      ],
+      "bullets": [
+        "Audit shows the approved payload — use it.",
+        "Correct the channel; do not pretend Freya can unsend every network.",
+        "Reject sibling drafts still pending.",
+        "Coach the approver; do not remove the approval gate."
+      ],
+      "related": [
+        "trust-audit",
+        "appr-overview",
+        "roles-overview",
+        "posts-publish"
+      ]
+    },
+    {
+      "slug": "appr-no-toggle",
+      "title": "You cannot turn off human approval",
+      "category": "approvals",
+      "roles": [
+        "owner"
+      ],
+      "journey": "reference",
+      "summary": "Approve-before-execute for external actions is architecture — not a preference toggle.",
+      "body": [
+        "Antarious AI does not offer a mode where Freya auto-publishes or auto-sends customer messages without a human.",
+        "You can reduce friction with better brand baseline, templates, clearer drafts, and the right approver on each action type.",
+        "You can change who approves what with roles. You cannot remove the requirement that someone accountable says yes.",
+        "Read the Human Approval trust page for the full governance model."
+      ],
+      "bullets": [
+        "Faster ≠ unsupervised.",
+        "Roles route gates; they do not delete them.",
+        "Trust pages explain why this is structural.",
+        "Support will not enable a secret auto-send switch."
+      ],
+      "related": [
+        "appr-overview",
+        "trust-approval",
+        "roles-overview",
+        "freya-overview"
+      ]
+    },
+    {
+      "slug": "freya-overview",
+      "title": "What Freya is (and is not)",
+      "category": "freya",
+      "roles": [
+        "owner",
+        "marketing",
+        "sales",
+        "finance"
+      ],
+      "journey": "getting-started",
+      "summary": "Freya is your AI Manager for Marketing, Sales & Finance inside Antarious AI — not a chatbot you babysit all day.",
+      "body": [
+        "Freya monitors connected activity, drafts posts, replies, pipeline follow-ups, and money reminders, and queues them for your approval.",
+        "She is autonomous within governance: she prepares work without waiting for a prompt, then stops before anything external executes.",
+        "Under Freya sit specialist helpers for commercial work — content, inbox, customers/pipeline, money, and related GTM tasks. You do not need every specialist on day one.",
+        "Freya is not an unsupervised auto-poster, not a replacement for your judgement, and not a generic chat box. She is the teammate that drafts; you remain accountable."
+      ],
+      "bullets": [
+        "Product surfaces: Home, Posts, Messages, Customers, Money.",
+        "Live app: app.antarious.com",
+        "External actions always need Approve.",
+        "Brand baseline + your edits teach better drafts."
+      ],
+      "related": [
+        "freya-home",
+        "appr-overview",
+        "account-start",
+        "posts-overview"
+      ]
+    },
+    {
+      "slug": "freya-home",
+      "title": "Home — your daily command centre",
+      "category": "freya",
+      "roles": [
+        "owner",
+        "marketing",
+        "sales",
+        "finance"
+      ],
+      "journey": "daily-ops",
+      "summary": "Home surfaces what needs a human: drafts waiting, follow-ups due, money items, and anomalies worth a look.",
+      "body": [
+        "Start in Home each day. It replaces the scramble across social apps, inbox, CRM notes, and spreadsheet reminders.",
+        "Items are packaged for decision — not raw notification noise. Open a package, decide, move on.",
+        "Use module views (Posts, Messages, Customers, Money) when you need deeper context; return to Home for the operating loop.",
+        "If Home feels flooded, tighten what Freya prepares and clear old pendings with deliberate reject/revise decisions."
+      ],
+      "bullets": [
+        "Home ≠ a second unread inbox of everything.",
+        "Empty can mean healthy.",
+        "Morning habit beats reactive scrolling.",
+        "Roles decide who sees and who can approve items."
+      ],
+      "related": [
+        "appr-queue",
+        "freya-overview",
+        "appr-pending",
+        "customers-stalled"
+      ]
+    },
+    {
+      "slug": "freya-brand",
+      "title": "Give Freya your brand baseline",
+      "category": "freya",
+      "roles": [
+        "owner",
+        "marketing"
+      ],
+      "journey": "getting-started",
+      "summary": "Vague brand memory creates generic drafts. Write the offer, tone, and exclusions once.",
+      "body": [
+        "Tell Freya what you sell, who it is for, price ranges she may mention, and claims she must never invent.",
+        "Add tone notes (warm, direct, playful) and two or three example posts you like.",
+        "When a draft is wrong, reject or revise with a short reason — that context improves later preparation more than silent acceptance of mediocre copy.",
+        "Update the baseline when offers, hours, or seasonal menus change."
+      ],
+      "bullets": [
+        "Exclusions matter as much as inclusions.",
+        "Examples beat abstract adjectives alone.",
+        "Co-owners should agree on brand voice early.",
+        "Bad baseline → off-brand queues on Home."
+      ],
+      "related": [
+        "account-start",
+        "posts-tone",
+        "freya-overview",
+        "appr-modes"
+      ]
+    },
+    {
+      "slug": "freya-specialists",
+      "title": "Specialists behind Freya (business only)",
+      "category": "freya",
+      "roles": [
+        "owner",
+        "marketing",
+        "sales"
+      ],
+      "journey": "reference",
+      "summary": "Freya routes work to commercial specialists — content, inbox, pipeline, money — then assembles packages for approval.",
+      "body": [
+        "Content help drafts captions, variants, and ideas for Posts and campaigns.",
+        "Messaging help prepares replies across connected channels.",
+        "Customer/pipeline help turns interest into people records and next-step follow-ups.",
+        "Money help prepares invoices and reminders from commercial context. Not every specialist is active on day one — start with Posts, Messages, and Home."
+      ],
+      "bullets": [
+        "Specialists prepare; Freya orchestrates; you approve.",
+        "Context can pass between specialties (e.g. campaign → lead → follow-up).",
+        "No government or NGO module framing in this product surface.",
+        "Add depth as approval confidence grows."
+      ],
+      "related": [
+        "freya-overview",
+        "posts-overview",
+        "messages-overview",
+        "money-overview"
+      ]
+    },
+    {
+      "slug": "freya-memory",
+      "title": "How Freya remembers decisions",
+      "category": "freya",
+      "roles": [
+        "owner",
+        "marketing",
+        "sales"
+      ],
+      "journey": "daily-ops",
+      "summary": "Approvals, edits, and rejects teach Freya how your business actually sounds.",
+      "body": [
+        "When you edit a caption before approve, Freya sees preferred wording.",
+        "When you reject with a reason, that reason informs later drafts more than ignoring the item.",
+        "Brand baseline is the durable layer; day-to-day decisions refine it.",
+        "Do not expect Freya to remember facts you never provided — update offers and exclusions explicitly."
+      ],
+      "bullets": [
+        "Silent ignore teaches little.",
+        "Consistent rejects beat contradictory approvals.",
+        "Keep baseline current for seasonal businesses.",
+        "Audit trail still records what went out."
+      ],
+      "related": [
+        "freya-brand",
+        "appr-modes",
+        "posts-tone",
+        "trust-audit"
+      ]
+    },
+    {
+      "slug": "freya-not-sending",
+      "title": "Freya drafted something — will it send by itself?",
+      "category": "freya",
+      "roles": [
+        "owner",
+        "marketing",
+        "sales",
+        "finance"
+      ],
+      "journey": "troubleshooting",
+      "summary": "No. External actions wait on Home (or the module queue) until a human approves.",
+      "body": [
+        "Drafts can pile up while Freya prepares. That is expected.",
+        "Publish, Send, outreach, and money reminders require Approve (or approve-with-edits).",
+        "If you need to stop a draft, reject it or leave it pending — it will not time out into a send.",
+        "Internal preparation (ideas, enrichment, queueing) can proceed without a customer-facing send."
+      ],
+      "bullets": [
+        "Preparation ≠ execution.",
+        "Check Home for the pending package.",
+        "See also: Why pending never means auto-send.",
+        "Channel must be connected after you approve."
+      ],
+      "related": [
+        "appr-pending",
+        "appr-overview",
+        "freya-home",
+        "channels-disconnect"
+      ]
+    },
+    {
+      "slug": "freya-ideas",
+      "title": "Ideas queue vs ready-to-approve drafts",
+      "category": "freya",
+      "roles": [
+        "owner",
+        "marketing"
+      ],
+      "journey": "daily-ops",
+      "summary": "Ideas are sparks. Ready drafts are full packages waiting for Approve.",
+      "body": [
+        "Freya may collect content ideas separately from publish-ready posts.",
+        "Promote an idea into a full draft when you want captions, timing, and channel detail prepared.",
+        "Approve only ready packages — do not confuse idea volume with publish-ready quality.",
+        "Cull weak ideas so Home stays focused on real decisions."
+      ],
+      "bullets": [
+        "Ideas can exist without going live.",
+        "Ready drafts include channel and timing.",
+        "Templates can accelerate ready drafts.",
+        "Reject ideas that fight your brand exclusions."
+      ],
+      "related": [
+        "posts-overview",
+        "posts-templates",
+        "freya-home",
+        "appr-queue"
+      ]
+    },
+    {
+      "slug": "freya-week-one",
+      "title": "What to turn on in week one",
+      "category": "freya",
+      "roles": [
+        "owner"
+      ],
+      "journey": "getting-started",
+      "summary": "Start narrow: brand baseline, one channel, Home, and deliberate approvals.",
+      "body": [
+        "Day 1–2: workspace, brand baseline, invite approvers, connect one primary channel.",
+        "Day 3–4: live in Home; practise approve / edit / revise / reject on low-stakes drafts.",
+        "Day 5–7: add Messages depth; only then expand Customers and Money if those are weekly work.",
+        "Do not connect every channel on day one. Fewer supervised sources beat a noisy map."
+      ],
+      "bullets": [
+        "Posts + Messages + Home is enough for many shops.",
+        "Name who approves content vs cash early.",
+        "Open app.antarious.com for live work.",
+        "Use Help Centre when stuck mid-task."
+      ],
+      "related": [
+        "account-start",
+        "freya-brand",
+        "channels-connect",
+        "appr-queue"
+      ]
+    },
+    {
+      "slug": "posts-overview",
+      "title": "How Posts work with Freya",
+      "category": "posts",
+      "roles": [
+        "owner",
+        "marketing"
+      ],
+      "journey": "getting-started",
+      "summary": "Freya drafts captions, variants, and schedule suggestions. Publishing stays gated by your approval.",
+      "body": [
+        "Open Posts to review drafts Freya prepared from your brand baseline, templates, and campaigns.",
+        "Check offer accuracy, tone, and claims before you approve publish.",
+        "Scheduling is part of the package: accept both copy and timing when you Approve.",
+        "Campaigns and Ideas feed Posts — they do not bypass the publish gate."
+      ],
+      "bullets": [
+        "Channels: Instagram, Facebook, LinkedIn (as connected).",
+        "You can add the photo/creative where the flow requires it.",
+        "Reject off-brand angles; edit near-misses.",
+        "Home lists posts waiting for OK."
+      ],
+      "related": [
+        "posts-publish",
+        "posts-templates",
+        "posts-campaigns",
+        "appr-modes"
+      ]
+    },
+    {
+      "slug": "posts-publish",
+      "title": "Scheduling vs publish-now",
+      "category": "posts",
+      "roles": [
+        "owner",
+        "marketing"
+      ],
+      "journey": "daily-ops",
+      "summary": "Timing is part of what you approve — change it before you tap Approve if the slot is wrong.",
+      "body": [
+        "Each post package includes whether Freya plans immediate publish or a scheduled slot.",
+        "Edit the time before approval if needed. Approving accepts both wording and timing.",
+        "If the channel is disconnected, fix the connection before expecting a successful publish.",
+        "After approval, confirm the channel status if the post does not appear as expected."
+      ],
+      "bullets": [
+        "Approve = you accept go-live timing.",
+        "Disconnected page/token → publish fails safely.",
+        "Related drafts may still be pending on Home.",
+        "Use audit to confirm what was authorised."
+      ],
+      "related": [
+        "posts-overview",
+        "channels-disconnect",
+        "appr-pending",
+        "trust-audit"
+      ]
+    },
+    {
+      "slug": "posts-templates",
+      "title": "Using templates that already work",
+      "category": "posts",
+      "roles": [
+        "marketing",
+        "owner"
+      ],
+      "journey": "daily-ops",
+      "summary": "Templates are starting points Freya personalises — still gated by approval.",
+      "body": [
+        "Pick a template style that matched past engagement for your shop or studio.",
+        "Freya fills details from current offers and calendar context.",
+        "Edit dates, prices, and CTAs before approve.",
+        "Retire templates that feel stale; keep winners in rotation."
+      ],
+      "bullets": [
+        "Templates do not auto-publish.",
+        "Seasonal businesses should refresh examples often.",
+        "Pair templates with strong brand baseline.",
+        "Agency teammates: keep client templates in the right workspace."
+      ],
+      "related": [
+        "posts-overview",
+        "freya-brand",
+        "posts-campaigns",
+        "appr-modes"
+      ]
+    },
+    {
+      "slug": "posts-tone",
+      "title": "Fixing off-brand tone",
+      "category": "posts",
+      "roles": [
+        "owner",
+        "marketing"
+      ],
+      "journey": "troubleshooting",
+      "summary": "Prefer edit or revise over discard when the idea is right.",
+      "body": [
+        "Edit inline when only wording is off.",
+        "Request revision with a one-line tone instruction when structure is wrong.",
+        "Reject invented claims and update brand exclusions.",
+        "Approve the corrected version so the trail shows what actually published."
+      ],
+      "bullets": [
+        "Do not silently accept mediocre copy.",
+        "Tone notes in baseline prevent repeats.",
+        "Show Freya 2–3 gold-standard posts.",
+        "Risk flags on claims deserve a pause."
+      ],
+      "related": [
+        "freya-brand",
+        "appr-modes",
+        "appr-risk",
+        "posts-overview"
+      ]
+    },
+    {
+      "slug": "posts-campaigns",
+      "title": "Campaign teasers and pipeline goals",
+      "category": "posts",
+      "roles": [
+        "owner",
+        "marketing",
+        "sales"
+      ],
+      "journey": "daily-ops",
+      "summary": "Connect content to the push you are running — footfall, bookings, waitlist — not random posts.",
+      "body": [
+        "Name the campaign goal in context Freya can use (e.g. spring sale, corporate breakfast).",
+        "Approve teasers that match the offer and end date.",
+        "Route hot replies from campaign posts into Customers when interest shows up.",
+        "Review results after the push; feed what worked back into templates."
+      ],
+      "bullets": [
+        "Campaigns still require publish approval.",
+        "Interest without a people record dies in the inbox.",
+        "Keep claims honest — promotions end when they end.",
+        "Home surfaces campaign-related approvals too."
+      ],
+      "related": [
+        "posts-overview",
+        "customers-interest",
+        "messages-hot",
+        "freya-home"
+      ]
+    },
+    {
+      "slug": "posts-photo",
+      "title": "Captions vs your photos",
+      "category": "posts",
+      "roles": [
+        "owner",
+        "marketing"
+      ],
+      "journey": "daily-ops",
+      "summary": "Freya drafts the words; you still own the visual when the flow asks for it.",
+      "body": [
+        "Many small businesses approve a caption Freya drafted, then attach or confirm the photo before publish.",
+        "Do not approve a publish package if the creative is wrong or missing when required.",
+        "Keep product photos honest — Freya should not invent visuals you did not provide.",
+        "If caption and creative disagree, edit before approve."
+      ],
+      "bullets": [
+        "Words + visual = what the customer sees.",
+        "Reject packages with wrong product shots.",
+        "Brand baseline can note visual do-nots.",
+        "Campaign creatives should match the offer."
+      ],
+      "related": [
+        "posts-overview",
+        "posts-publish",
+        "appr-modes",
+        "freya-brand"
+      ]
+    },
+    {
+      "slug": "posts-reject",
+      "title": "Rejecting a post to teach Freya",
+      "category": "posts",
+      "roles": [
+        "owner",
+        "marketing"
+      ],
+      "journey": "daily-ops",
+      "summary": "Reject with reason — silent ignore teaches nothing.",
+      "body": [
+        "Choose Reject and write what was wrong: claim, tone, offer, timing, or audience.",
+        "Confirm the item leaves Home.",
+        "Watch the next related draft for the correction.",
+        "If the same miss repeats, strengthen brand exclusions and examples."
+      ],
+      "bullets": [
+        "One sentence of why is enough.",
+        "Rejection is a feature, not failure.",
+        "Pair rejects with baseline updates.",
+        "Audit still records the reject decision."
+      ],
+      "related": [
+        "appr-modes",
+        "freya-memory",
+        "freya-brand",
+        "posts-tone"
+      ]
+    },
+    {
+      "slug": "posts-channels",
+      "title": "Which channels Posts can use",
+      "category": "posts",
+      "roles": [
+        "owner",
+        "marketing"
+      ],
+      "journey": "getting-started",
+      "summary": "Connect Instagram, Facebook, and LinkedIn pages you own — then approve per channel package.",
+      "body": [
+        "Connect only pages/profiles you administer.",
+        "Start with the channel you post on most weeks.",
+        "Each publish still needs approval for that channel’s package.",
+        "If a page token expires, reconnect before expecting publishes to succeed."
+      ],
+      "bullets": [
+        "Wrong page linked → disconnect and fix.",
+        "See Channels articles for reconnect steps.",
+        "Fewer channels early = cleaner supervision.",
+        "LinkedIn vs Instagram tone may differ — edit per channel."
+      ],
+      "related": [
+        "channels-connect",
+        "channels-disconnect",
+        "posts-publish",
+        "account-start"
+      ]
+    },
+    {
+      "slug": "messages-overview",
+      "title": "Messages and Freya’s reply drafts",
+      "category": "messages",
+      "roles": [
+        "owner",
+        "sales",
+        "marketing"
+      ],
+      "journey": "getting-started",
+      "summary": "Customer DMs and channel replies land in one rhythm. Freya drafts; Send stays gated.",
+      "body": [
+        "Freya prepares replies for product questions, bookings, quotes, and everyday inbox load.",
+        "You verify facts — prices, availability, promises — then approve, edit, revise, or reject.",
+        "Hot intent can be escalated into Customers so the conversation becomes a tracked person/deal.",
+        "Nothing customer-facing sends without the Send approval gate."
+      ],
+      "bullets": [
+        "Channels may include Messenger, WhatsApp, and social DMs where connected.",
+        "Home lists replies waiting for OK.",
+        "Sensitive threads deserve slower review.",
+        "Disconnected inbox → sends pause."
+      ],
+      "related": [
+        "messages-send",
+        "messages-hot",
+        "messages-sensitive",
+        "appr-modes"
+      ]
+    },
+    {
+      "slug": "messages-send",
+      "title": "Never send without the Send gate",
+      "category": "messages",
+      "roles": [
+        "owner",
+        "sales",
+        "marketing"
+      ],
+      "journey": "reference",
+      "summary": "There is no silent auto-reply for customer-facing sends in Antarious AI.",
+      "body": [
+        "Every outbound reply package includes an approval decision.",
+        "If you cannot approve, leave pending or revise — do not hunt for a bypass.",
+        "Confirm the channel shows connected before expecting delivery.",
+        "Audit records who approved the exact text that went out."
+      ],
+      "bullets": [
+        "Pending replies do not auto-send later.",
+        "Edit facts before approve.",
+        "Wrong channel connection ≠ Freya inventing success.",
+        "See Human Approval trust page for the model."
+      ],
+      "related": [
+        "appr-pending",
+        "appr-overview",
+        "channels-disconnect",
+        "trust-approval"
+      ]
+    },
+    {
+      "slug": "messages-hot",
+      "title": "Escalating hot intent into Customers",
+      "category": "messages",
+      "roles": [
+        "owner",
+        "sales"
+      ],
+      "journey": "daily-ops",
+      "summary": "When a DM is really a lead, put it on the pipeline.",
+      "body": [
+        "Confirm or create the person record from the thread.",
+        "Let Freya prepare the next follow-up under approval.",
+        "Keep the thread linked so context is not lost.",
+        "Avoid duplicate people — merge when the same human writes on two channels."
+      ],
+      "bullets": [
+        "Interest without a record dies in the inbox.",
+        "Follow-ups still need Approve.",
+        "Sales role can own pipeline outreach approvals.",
+        "Campaign replies often become customers."
+      ],
+      "related": [
+        "customers-interest",
+        "customers-followup",
+        "messages-overview",
+        "posts-campaigns"
+      ]
+    },
+    {
+      "slug": "messages-sensitive",
+      "title": "Angry or sensitive threads",
+      "category": "messages",
+      "roles": [
+        "owner",
+        "sales"
+      ],
+      "journey": "troubleshooting",
+      "summary": "High-care replies deserve slower approvals.",
+      "body": [
+        "Read the full thread before touching Approve.",
+        "Edit Freya’s draft toward empathy and facts — remove defensiveness.",
+        "Escalate to the owner if reputation or money risk is high.",
+        "Reject drafts that admit fault incorrectly or invent compensation policy."
+      ],
+      "bullets": [
+        "Risk flags may appear — heed them.",
+        "Do not approve-from-title on heated chats.",
+        "Update baseline with how you handle complaints.",
+        "Audit keeps the approved wording."
+      ],
+      "related": [
+        "appr-risk",
+        "messages-send",
+        "appr-modes",
+        "trust-audit"
+      ]
+    },
+    {
+      "slug": "messages-facts",
+      "title": "Editing replies while keeping facts straight",
+      "category": "messages",
+      "roles": [
+        "owner",
+        "sales",
+        "marketing"
+      ],
+      "journey": "daily-ops",
+      "summary": "Tone can change freely; invented prices and promises cannot.",
+      "body": [
+        "Preserve accurate prices, names, dates, and commitments.",
+        "Rewrite tone under approve-with-edits.",
+        "If Freya has wrong facts, revise with the correct information — do not publish fiction.",
+        "Approve only the final text you want on the record."
+      ],
+      "bullets": [
+        "Brand baseline should include price ranges Freya may use.",
+        "Custom quotes often need human numbers.",
+        "Reject hallucinated availability.",
+        "Link the customer record for continuity."
+      ],
+      "related": [
+        "freya-brand",
+        "appr-modes",
+        "messages-overview",
+        "customers-link"
+      ]
+    },
+    {
+      "slug": "messages-pending",
+      "title": "Clearing stuck message drafts",
+      "category": "messages",
+      "roles": [
+        "owner",
+        "sales",
+        "marketing"
+      ],
+      "journey": "troubleshooting",
+      "summary": "Stale pendings clutter Home and hide real work.",
+      "body": [
+        "Open each pending reply on Home or Messages.",
+        "Approve, edit, revise, or reject deliberately.",
+        "Tighten which reply types Freya prepares if volume is too high.",
+        "Do not ignore pendings hoping they expire into sends — they will not."
+      ],
+      "bullets": [
+        "Same rule as posts: pending ≠ auto-send.",
+        "Batch triage with a timer if needed.",
+        "Delegate message approvals when away.",
+        "Fix disconnected channels first if that is the blocker."
+      ],
+      "related": [
+        "appr-pending",
+        "appr-queue",
+        "channels-disconnect",
+        "appr-delegate"
+      ]
+    },
+    {
+      "slug": "messages-channels",
+      "title": "One inbox rhythm across channels",
+      "category": "messages",
+      "roles": [
+        "owner",
+        "sales"
+      ],
+      "journey": "getting-started",
+      "summary": "Connect the channels you actually answer on — Freya drafts against that operating rhythm.",
+      "body": [
+        "Prefer the inboxes you already live in (e.g. Instagram DM, Messenger, WhatsApp where available).",
+        "Keep customer facts consistent when the same person writes on two channels.",
+        "Fix disconnected integrations before approving sends that need them.",
+        "Do not connect channels you will not supervise in week one."
+      ],
+      "bullets": [
+        "Fewer supervised channels beat sprawl.",
+        "See Account → connecting channels.",
+        "Hot threads can still escalate to Customers.",
+        "Roles can limit who sends vs who only views."
+      ],
+      "related": [
+        "channels-connect",
+        "messages-overview",
+        "customers-link",
+        "roles-overview"
+      ]
+    },
+    {
+      "slug": "messages-booking",
+      "title": "Quotes, bookings, and product questions",
+      "category": "messages",
+      "roles": [
+        "owner",
+        "sales"
+      ],
+      "journey": "daily-ops",
+      "summary": "Freya prepares; you confirm the commercial facts before Send.",
+      "body": [
+        "Open the draft and verify prices, availability, and promises.",
+        "Edit anything Freya could not know (slot times, custom quotes).",
+        "Approve only when you would send that text yourself.",
+        "Create or update a Customers record when the thread becomes a real opportunity."
+      ],
+      "bullets": [
+        "Custom quotes are human-owned numbers.",
+        "Reject drafts that over-promise capacity.",
+        "Link to deal stages when appropriate.",
+        "Money drafts may follow once a deal is real."
+      ],
+      "related": [
+        "messages-facts",
+        "customers-interest",
+        "money-invoice",
+        "appr-modes"
+      ]
+    },
+    {
+      "slug": "customers-overview",
+      "title": "Customers, people, and deals",
+      "category": "customers",
+      "roles": [
+        "owner",
+        "sales"
+      ],
+      "journey": "getting-started",
+      "summary": "Interested people, contacts, and deals live together so follow-ups do not die in the inbox.",
+      "body": [
+        "Freya helps turn campaign and message interest into people records and next-step drafts.",
+        "Deal stages should stay honest — Freya prepares stage-appropriate follow-ups, and you approve sends.",
+        "Role-based control decides who sees deal values and who can approve pipeline outreach.",
+        "Add Customers after Posts/Messages feel steady — usually after week one for many shops."
+      ],
+      "bullets": [
+        "CRM hygiene without a second system of record.",
+        "Follow-ups are prepared, not auto-fired.",
+        "Home flags stalled pipeline items.",
+        "Merge duplicates early."
+      ],
+      "related": [
+        "customers-interest",
+        "customers-followup",
+        "customers-stalled",
+        "roles-overview"
+      ]
+    },
+    {
+      "slug": "customers-interest",
+      "title": "Turning campaign interest into people",
+      "category": "customers",
+      "roles": [
+        "owner",
+        "sales",
+        "marketing"
+      ],
+      "journey": "daily-ops",
+      "summary": "Interest without a person record disappears.",
+      "body": [
+        "Confirm Freya’s suggested people from campaign or message interest.",
+        "Fill missing basics you know (name, channel, intent).",
+        "Approve outreach drafts tied to those people — never unsupervised blasts.",
+        "Review duplicates weekly."
+      ],
+      "bullets": [
+        "Campaign posts often create this flow.",
+        "Link message threads to the person.",
+        "Sales owns follow-up approvals when roles say so.",
+        "Keep claims in outreach as honest as posts."
+      ],
+      "related": [
+        "posts-campaigns",
+        "messages-hot",
+        "customers-followup",
+        "customers-duplicates"
+      ]
+    },
+    {
+      "slug": "customers-followup",
+      "title": "Follow-ups without unsupervised chasing",
+      "category": "customers",
+      "roles": [
+        "owner",
+        "sales"
+      ],
+      "journey": "daily-ops",
+      "summary": "Chasing is prepared under approval — not auto-sequenced into your customers’ DMs.",
+      "body": [
+        "Review cadence and wording on each follow-up package.",
+        "Skip or reject if the person already replied elsewhere.",
+        "Approve when the nudge is still appropriate.",
+        "Use roles so only sales/owner can approve pipeline outreach if that matches your team."
+      ],
+      "bullets": [
+        "Same Send gate as Messages.",
+        "Stalled alerts may suggest a follow-up — you still decide.",
+        "Update stage after real human conversations.",
+        "Reject pushy tone; teach Freya."
+      ],
+      "related": [
+        "customers-stalled",
+        "messages-send",
+        "appr-modes",
+        "customers-overview"
+      ]
+    },
+    {
+      "slug": "customers-stalled",
+      "title": "Stalled pipeline alerts on Home",
+      "category": "customers",
+      "roles": [
+        "owner",
+        "sales"
+      ],
+      "journey": "daily-ops",
+      "summary": "Home surfaces stalled deals that need a human decision.",
+      "body": [
+        "Open the alert and read why Freya flagged it.",
+        "Choose revive (approve a follow-up), close the deal, or snooze with intent.",
+        "Do not leave stalled alerts forever — they teach the wrong priority.",
+        "Fix underlying data if the deal was already won or lost offline."
+      ],
+      "bullets": [
+        "Honest stages → better alerts.",
+        "Follow-up drafts still need Approve.",
+        "Owner should review high-value stalls.",
+        "Link money drafts only to real won/due context."
+      ],
+      "related": [
+        "freya-home",
+        "customers-followup",
+        "money-invoice",
+        "appr-queue"
+      ]
+    },
+    {
+      "slug": "customers-duplicates",
+      "title": "Merging duplicates",
+      "category": "customers",
+      "roles": [
+        "owner",
+        "sales"
+      ],
+      "journey": "troubleshooting",
+      "summary": "Duplicate people break follow-ups and money matching.",
+      "body": [
+        "Search for the same person across channels.",
+        "Merge into one record with the best contact path.",
+        "Relink threads and deals to the surviving record.",
+        "Reject Freya suggestions that recreate the duplicate."
+      ],
+      "bullets": [
+        "Do this before chasing overdue balances.",
+        "Agency: keep clients in separate workspaces.",
+        "Confirm after merge that Home items point correctly.",
+        "Audit still shows historical approvals."
+      ],
+      "related": [
+        "customers-link",
+        "money-match",
+        "messages-hot",
+        "customers-overview"
+      ]
+    },
+    {
+      "slug": "customers-link",
+      "title": "Linking message threads to a customer",
+      "category": "customers",
+      "roles": [
+        "owner",
+        "sales"
+      ],
+      "journey": "daily-ops",
+      "summary": "Context dies when chats float free of the person record.",
+      "body": [
+        "From the message or customer view, link the thread to the person.",
+        "Confirm Freya uses that context on the next draft.",
+        "Unlink only if the association was wrong.",
+        "Prefer one primary customer record per human."
+      ],
+      "bullets": [
+        "Supports better reply drafts.",
+        "Helps money follow-ups hit the right person.",
+        "Prevents duplicate outreach.",
+        "Part of weekly hygiene."
+      ],
+      "related": [
+        "messages-overview",
+        "customers-duplicates",
+        "money-match",
+        "customers-interest"
+      ]
+    },
+    {
+      "slug": "customers-values",
+      "title": "Who can see deal values",
+      "category": "customers",
+      "roles": [
+        "owner"
+      ],
+      "journey": "scaling",
+      "summary": "Pipeline money visibility follows role-based control.",
+      "body": [
+        "Review role profiles for customers/pipeline data access.",
+        "Restrict deal value visibility if contractors should not see numbers.",
+        "Marketing can often work Posts without full deal finance visibility.",
+        "Re-check after inviting new seats."
+      ],
+      "bullets": [
+        "Owner sets the policy.",
+        "View-only roles exist for advisors when needed.",
+        "Money approval is separate from deal visibility.",
+        "See Trust → Roles articles."
+      ],
+      "related": [
+        "roles-overview",
+        "roles-assign",
+        "money-approvers",
+        "account-seats"
+      ]
+    },
+    {
+      "slug": "customers-stages",
+      "title": "Deal stages Freya can prepare for",
+      "category": "customers",
+      "roles": [
+        "owner",
+        "sales"
+      ],
+      "journey": "reference",
+      "summary": "Keep stages honest so next-step drafts make sense.",
+      "body": [
+        "Freya prepares stage-appropriate follow-ups; you approve the send.",
+        "Do not mark deals further along than reality — it creates wrong drafts and noisy Home alerts.",
+        "Update stage after the human conversation happens.",
+        "When a deal is won or due, money drafts can reference the same commercial story."
+      ],
+      "bullets": [
+        "Honest CRM > vanity pipeline.",
+        "Stalled alerts depend on real stages.",
+        "Reject follow-ups that ignore stage context.",
+        "Link invoices only when amounts are right."
+      ],
+      "related": [
+        "customers-followup",
+        "customers-stalled",
+        "money-invoice",
+        "appr-modes"
+      ]
+    },
+    {
+      "slug": "money-overview",
+      "title": "Money with Freya",
+      "category": "money",
+      "roles": [
+        "owner",
+        "finance",
+        "sales"
+      ],
+      "journey": "getting-started",
+      "summary": "Freya prepares invoices and reminders from commercial context. Customer-facing money actions stay approval-gated.",
+      "body": [
+        "Use Money when invoices, overdue balances, and cash follow-ups are part of weekly work.",
+        "Freya does not silently move bank funds — she prepares artefacts and reminders you authorise.",
+        "Verify amounts, customers, and tone before Approve.",
+        "Separate money approvers from social approvers with roles when that matches how you work."
+      ],
+      "bullets": [
+        "Wrong amount → edit or revise, never approve hoping to fix later.",
+        "Home surfaces overdue and match-needed items.",
+        "Funding readiness grows from clean ops — see funding article.",
+        "Subscription billing for Antarious is separate from customer Money drafts."
+      ],
+      "related": [
+        "money-invoice",
+        "money-reminders",
+        "money-approvers",
+        "money-funding"
+      ]
+    },
+    {
+      "slug": "money-invoice",
+      "title": "Drafting an invoice from deal context",
+      "category": "money",
+      "roles": [
+        "owner",
+        "finance",
+        "sales"
+      ],
+      "journey": "daily-ops",
+      "summary": "Confirm deal amount and customer identity before you approve an invoice draft.",
+      "body": [
+        "Open the money draft Freya prepared from won/due deal context.",
+        "Correct line items and due dates.",
+        "Approve only if you would send that invoice yourself.",
+        "Update source deal data if Freya inherited the wrong figure."
+      ],
+      "bullets": [
+        "Link to the right customer record.",
+        "Reject mismatches; fix links; revise.",
+        "Audit records the approved version.",
+        "Payment collection still uses your real rails."
+      ],
+      "related": [
+        "customers-stages",
+        "money-match",
+        "appr-modes",
+        "money-overview"
+      ]
+    },
+    {
+      "slug": "money-reminders",
+      "title": "Overdue reminder copy you must still approve",
+      "category": "money",
+      "roles": [
+        "owner",
+        "finance"
+      ],
+      "journey": "daily-ops",
+      "summary": "Reminders are external actions — tone and facts need a human.",
+      "body": [
+        "Verify the balance is still overdue.",
+        "Edit tone if too aggressive or too soft.",
+        "Approve with the exact text you accept on the record.",
+        "Never look for an auto-send shortcut for money chase."
+      ],
+      "bullets": [
+        "Same gate as Messages Send.",
+        "Risk flags on aggressive tone — heed them.",
+        "Wrong customer link is worse than a late reminder.",
+        "Finance/owner roles should own these approvals."
+      ],
+      "related": [
+        "appr-risk",
+        "money-match",
+        "money-approvers",
+        "appr-pending"
+      ]
+    },
+    {
+      "slug": "money-match",
+      "title": "Matching follow-ups to the right customer",
+      "category": "money",
+      "roles": [
+        "owner",
+        "finance"
+      ],
+      "journey": "troubleshooting",
+      "summary": "Wrong customer on a reminder is worse than a late reminder.",
+      "body": [
+        "Check the customer name and channel on the package.",
+        "Reject mismatches and fix the underlying people/deal link.",
+        "Re-run or revise once the record is correct.",
+        "Use audit if you need to prove what was sent."
+      ],
+      "bullets": [
+        "Merge duplicates before chasing.",
+        "Link threads to customers.",
+        "Home cash items should point to real people.",
+        "See Customers → duplicates."
+      ],
+      "related": [
+        "customers-duplicates",
+        "customers-link",
+        "money-reminders",
+        "trust-audit"
+      ]
+    },
+    {
+      "slug": "money-approvers",
+      "title": "Separating money approvers from social approvers",
+      "category": "money",
+      "roles": [
+        "owner"
+      ],
+      "journey": "scaling",
+      "summary": "Publishing authority and cash authority should often differ.",
+      "body": [
+        "Open role settings and grant money approval only to owner/finance roles.",
+        "Leave social approvals with marketing if that matches your team.",
+        "Test that the wrong role cannot approve a money reminder.",
+        "Revisit after hiring bookkeepers or contractors."
+      ],
+      "bullets": [
+        "Shared logins are not a control model.",
+        "Delegation still uses named roles.",
+        "Audit shows who approved cash follow-ups.",
+        "See Trust → Roles."
+      ],
+      "related": [
+        "roles-overview",
+        "roles-assign",
+        "appr-delegate",
+        "money-overview"
+      ]
+    },
+    {
+      "slug": "money-limits",
+      "title": "What Freya will not do with payments",
+      "category": "money",
+      "roles": [
+        "owner",
+        "finance"
+      ],
+      "journey": "reference",
+      "summary": "Freya prepares artefacts and reminders — she does not silently transfer funds.",
+      "body": [
+        "Expect drafts and reminders, not unsupervised bank transfers.",
+        "Approve every customer-facing money communication.",
+        "Use your real payment rails as you already do.",
+        "Antarious subscription charges are account billing — not customer Money ops."
+      ],
+      "bullets": [
+        "No secret autopay of your customers.",
+        "Wrong SaaS charge → Account billing articles.",
+        "Security page covers data handling.",
+        "Keep amounts human-verified."
+      ],
+      "related": [
+        "money-overview",
+        "account-billing",
+        "trust-security",
+        "appr-no-toggle"
+      ]
+    },
+    {
+      "slug": "money-home",
+      "title": "Cash visibility on Home",
+      "category": "money",
+      "roles": [
+        "owner",
+        "finance"
+      ],
+      "journey": "daily-ops",
+      "summary": "Home can surface overdue and match-needed money items beside posts and replies.",
+      "body": [
+        "Scan Home for money-tagged items each morning.",
+        "Clear or schedule the ones that need you.",
+        "If noise is high, narrow which money drafts Freya prepares.",
+        "Keep Customers tidy so money alerts attach to real people."
+      ],
+      "bullets": [
+        "One command centre for cash + marketing ops.",
+        "Pending money items never auto-send.",
+        "Finance role can focus Home on money first.",
+        "Funding profile benefits from tidy Money ops."
+      ],
+      "related": [
+        "freya-home",
+        "money-reminders",
+        "money-funding",
+        "appr-queue"
+      ]
+    },
+    {
+      "slug": "money-funding",
+      "title": "Funding profile vs day-to-day Money",
+      "category": "money",
+      "roles": [
+        "owner",
+        "finance"
+      ],
+      "journey": "reference",
+      "summary": "Funding readiness grows from clean operations in Antarious AI — not a separate form theatre.",
+      "body": [
+        "Keep Posts, Messages, Customers, and Money workflows healthy.",
+        "Antarious Finance can use live operating signal when you choose to explore funding.",
+        "Fix broken money drafts and channel issues before asking funding product questions.",
+        "Explore antarious.finance when ops are consistent — Help Centre stays focused on running Freya day to day."
+      ],
+      "bullets": [
+        "Clean ops are the signal.",
+        "Funding ≠ turning off approvals.",
+        "See /funding on this site for the story.",
+        "Support can help after you are running consistently."
+      ],
+      "related": [
+        "money-overview",
+        "freya-week-one",
+        "account-support",
+        "customers-overview"
+      ]
+    },
+    {
+      "slug": "trust-approval",
+      "title": "Human approval is structural",
+      "category": "trust",
+      "roles": [
+        "owner"
+      ],
+      "journey": "reference",
+      "summary": "Every external action needs a designated human. Read the full model on the trust page.",
+      "body": [
+        "Freya prepares review packages; humans authorise publish, Send, outreach, and money reminders.",
+        "You can change routing and who approves — not whether approval exists.",
+        "Pending does not auto-execute.",
+        "Deep dive: /trust/human-approval"
+      ],
+      "bullets": [
+        "Matches About and product principles.",
+        "Pairs with Audit Trail and Roles.",
+        "No NGO/Government module required to understand this.",
+        "Support will not disable the gate."
+      ],
+      "related": [
+        "appr-overview",
+        "appr-no-toggle",
+        "trust-audit",
+        "roles-overview"
+      ]
+    },
+    {
+      "slug": "trust-audit",
+      "title": "Reading the audit trail",
+      "category": "trust",
+      "roles": [
+        "owner",
+        "finance"
+      ],
+      "journey": "daily-ops",
+      "summary": "See who approved what version, when — after a send or when something went wrong.",
+      "body": [
+        "Open Audit Trail for the action: trigger, Freya’s preparation, human decision, execution outcome.",
+        "Use it after mistaken approvals, team reviews, or customer disputes.",
+        "Export when your process needs an offline record.",
+        "Deep dive: /trust/audit-trail"
+      ],
+      "bullets": [
+        "Write-once style evidence for accountability.",
+        "Named human, not a shared login story.",
+        "Retention follows product policy.",
+        "Roles gate who can view audit."
+      ],
+      "related": [
+        "appr-wrong",
+        "roles-overview",
+        "trust-approval",
+        "trust-security"
+      ]
+    },
+    {
+      "slug": "roles-overview",
+      "title": "Role-based control overview",
+      "category": "trust",
+      "roles": [
+        "owner"
+      ],
+      "journey": "getting-started",
+      "summary": "Roles decide who sees data, who instructs Freya, and who can approve which action types.",
+      "body": [
+        "Typical split: Owner, Marketing (posts), Sales (messages/pipeline), Finance (money).",
+        "Users cannot quietly grant themselves authority they lack.",
+        "View-only styles exist for people who should see Home without sending.",
+        "Deep dive: /trust/role-based-control"
+      ],
+      "bullets": [
+        "Start owner-only in week one if the team is tiny.",
+        "Widen after drafts are consistently on-brand.",
+        "Revisit on every new seat.",
+        "Money vs social split prevents accidents."
+      ],
+      "related": [
+        "roles-assign",
+        "money-approvers",
+        "appr-delegate",
+        "customers-values"
+      ]
+    },
+    {
+      "slug": "roles-assign",
+      "title": "Assigning and changing roles",
+      "category": "trust",
+      "roles": [
+        "owner"
+      ],
+      "journey": "scaling",
+      "summary": "Invite teammates with the correct role — revoke when they leave.",
+      "body": [
+        "Add a seat, invite the person, choose Owner / Marketing / Sales / Finance (or your workspace’s profiles).",
+        "Confirm they see the right Home items and can only approve what you intend.",
+        "When someone leaves, revoke access before you rotate anything else.",
+        "Do not share passwords to avoid buying a seat."
+      ],
+      "bullets": [
+        "Seats are for humans who need access.",
+        "Test money approval boundaries after changes.",
+        "Audit shows actions under their identity.",
+        "See Account → seats."
+      ],
+      "related": [
+        "account-seats",
+        "roles-overview",
+        "appr-delegate",
+        "money-approvers"
+      ]
+    },
+    {
+      "slug": "trust-security",
+      "title": "Security basics for your workspace",
+      "category": "trust",
+      "roles": [
+        "owner"
+      ],
+      "journey": "reference",
+      "summary": "Business data is encrypted in transit and at rest, isolated by organisation, and access-controlled by role.",
+      "body": [
+        "Customer data is processed to provide Antarious AI — not to train shared models for other customers.",
+        "Connect only channels you will supervise; store secrets carefully.",
+        "Report suspected incidents to support with workspace name and what you observed.",
+        "Deep dive: /trust/security"
+      ],
+      "bullets": [
+        "Least privilege via roles.",
+        "No shared admin passwords.",
+        "DPA requests go through Legal/Contact.",
+        "Incident: preserve screenshots + audit refs."
+      ],
+      "related": [
+        "trust-privacy",
+        "trust-audit",
+        "account-support",
+        "roles-overview"
+      ]
+    },
+    {
+      "slug": "trust-privacy",
+      "title": "Privacy and your customer data",
+      "category": "trust",
+      "roles": [
+        "owner"
+      ],
+      "journey": "reference",
+      "summary": "Your customer content operates your workspace — it is not fuel for a public model.",
+      "body": [
+        "Review Legal for Terms, Privacy, and DPA expectations.",
+        "Limit exports and audit access with roles.",
+        "Do not paste secrets into drafts that do not belong in customer comms.",
+        "Ask for a DPA early if procurement needs it."
+      ],
+      "bullets": [
+        "Legal: /company/legal",
+        "Contact: /company/contact",
+        "Security trust page for posture notes.",
+        "Delete/export requests via support when needed."
+      ],
+      "related": [
+        "trust-security",
+        "account-export",
+        "account-support",
+        "trust-audit"
+      ]
+    },
+    {
+      "slug": "trust-pages",
+      "title": "Where the deep trust docs live",
+      "category": "trust",
+      "roles": [
+        "owner",
+        "finance"
+      ],
+      "journey": "reference",
+      "summary": "Help Centre unblocks tasks; trust pages explain the governance model end-to-end.",
+      "body": [
+        "Human Approval — gates, packages, accountability.",
+        "Audit Trail — what is recorded and why.",
+        "Role-Based Control — permission dimensions and examples.",
+        "Security — encryption, access, compliance notes."
+      ],
+      "bullets": [
+        "/trust/human-approval",
+        "/trust/audit-trail",
+        "/trust/role-based-control",
+        "/trust/security"
+      ],
+      "related": [
+        "trust-approval",
+        "trust-audit",
+        "roles-overview",
+        "trust-security"
+      ]
+    },
+    {
+      "slug": "trust-incident",
+      "title": "If something looks wrong with access or data",
+      "category": "trust",
+      "roles": [
+        "owner"
+      ],
+      "journey": "troubleshooting",
+      "summary": "Contain, preserve evidence, email support — do not share passwords in email.",
+      "body": [
+        "Revoke unexpected seats or reset passwords for affected users.",
+        "Preserve screenshots and audit references.",
+        "Email support@antarious.com with workspace name and severity.",
+        "Follow guidance on rotation and disclosure."
+      ],
+      "bullets": [
+        "Owner-led response.",
+        "Do not post secrets in Freya drafts.",
+        "Channel disconnect ≠ security incident by itself.",
+        "Legal/Security pages for posture."
+      ],
+      "related": [
+        "account-support",
+        "trust-security",
+        "roles-assign",
+        "channels-disconnect"
+      ]
+    },
+    {
+      "slug": "account-start",
+      "title": "Create your workspace and start free",
+      "category": "account",
+      "roles": [
+        "owner"
+      ],
+      "journey": "getting-started",
+      "summary": "Open app.antarious.com, create the business workspace, set brand baseline, invite approvers.",
+      "body": [
+        "Create an account at the live Antarious AI app.",
+        "Use the legal/trading name customers recognise.",
+        "Invite anyone who will approve posts, replies, or money actions.",
+        "Complete brand baseline before connecting every channel."
+      ],
+      "bullets": [
+        "Product-led: start free, deepen as you go.",
+        "Owner is accountable for seats and roles.",
+        "Help Centre for mid-task blockers.",
+        "Documentation for foundations."
+      ],
+      "related": [
+        "freya-week-one",
+        "freya-brand",
+        "channels-connect",
+        "account-seats"
+      ]
+    },
+    {
+      "slug": "channels-connect",
+      "title": "Connecting Instagram, Facebook, and LinkedIn",
+      "category": "account",
+      "roles": [
+        "owner",
+        "marketing"
+      ],
+      "journey": "getting-started",
+      "summary": "Connect pages you own with the least privilege needed for drafts and approved sends.",
+      "body": [
+        "Start with one channel you post or reply on most weeks.",
+        "Authenticate with the page admin account.",
+        "Confirm connection status before approving publish or Send.",
+        "Add the next channel only after the first completed an approved action cleanly."
+      ],
+      "bullets": [
+        "Wrong page → disconnect and redo.",
+        "Messaging channels follow the same care.",
+        "Credentials stored for processes that need them.",
+        "Unavailable channel → dependent work pauses."
+      ],
+      "related": [
+        "channels-disconnect",
+        "posts-channels",
+        "messages-channels",
+        "account-start"
+      ]
+    },
+    {
+      "slug": "channels-disconnect",
+      "title": "What happens when a channel disconnects",
+      "category": "account",
+      "roles": [
+        "owner",
+        "marketing",
+        "sales"
+      ],
+      "journey": "troubleshooting",
+      "summary": "Dependent publishes and sends pause — Freya should not fake success.",
+      "body": [
+        "Re-authenticate the integration with the correct page/inbox admin.",
+        "Confirm permissions still allow the actions you approve.",
+        "Retry or re-approve if the package needs a fresh decision after reconnect.",
+        "Email support with workspace name if reconnect fails repeatedly."
+      ],
+      "bullets": [
+        "Check Home for items waiting on the channel.",
+        "Token expiry is common — reconnect calmly.",
+        "Do not approve spam retries while disconnected.",
+        "Audit shows attempted vs completed execution."
+      ],
+      "related": [
+        "appr-pending",
+        "posts-publish",
+        "messages-send",
+        "account-support"
+      ]
+    },
+    {
+      "slug": "account-seats",
+      "title": "Adding seats for teammates who approve",
+      "category": "account",
+      "roles": [
+        "owner"
+      ],
+      "journey": "scaling",
+      "summary": "Seats are for humans who need access — especially approvers.",
+      "body": [
+        "Open account/billing seats in the app.",
+        "Invite with the correct role profile.",
+        "Confirm they can see Home items they should approve.",
+        "Remove seats when someone leaves."
+      ],
+      "bullets": [
+        "Do not share logins instead of seats.",
+        "Money vs marketing roles after invite.",
+        "Agencies: separate client workspaces.",
+        "Upgrade when capacity requires it."
+      ],
+      "related": [
+        "roles-assign",
+        "account-billing",
+        "appr-delegate",
+        "customers-values"
+      ]
+    },
+    {
+      "slug": "account-billing",
+      "title": "Plans, invoices, and upgrades",
+      "category": "account",
+      "roles": [
+        "owner",
+        "finance"
+      ],
+      "journey": "scaling",
+      "summary": "Subscription billing for Antarious is separate from customer Money drafts Freya prepares.",
+      "body": [
+        "Review plan limits and upgrade when seats or workload require it.",
+        "Upgrading does not remove human approval gates.",
+        "Check billing history for Antarious subscription receipts.",
+        "Update billing contact if receipts go to the wrong inbox."
+      ],
+      "bullets": [
+        "Start free where offered; upgrade deliberately.",
+        "Email support for invoice questions with workspace name.",
+        "Export data before cancelling; then disconnect channels and revoke seats.",
+        "Never send full card numbers over email."
+      ],
+      "related": [
+        "account-seats",
+        "money-limits",
+        "account-support",
+        "account-export"
+      ]
+    },
+    {
+      "slug": "account-access",
+      "title": "Password and workspace access",
+      "category": "account",
+      "roles": [
+        "owner",
+        "marketing",
+        "sales",
+        "finance"
+      ],
+      "journey": "troubleshooting",
+      "summary": "Access issues are usually seat, invite, or auth — not Freya logic.",
+      "body": [
+        "Reset password through the login flow.",
+        "Confirm you are opening the correct workspace.",
+        "Ask the owner to resend an invite if you never got one.",
+        "Contact support for lockouts — never share passwords in email."
+      ],
+      "bullets": [
+        "Owner can revoke and re-invite.",
+        "SSO-style enterprise setups are not required for SMB start.",
+        "Suspect lockout abuse → trust-incident path.",
+        "Keep working in another admin seat if you have one."
+      ],
+      "related": [
+        "account-support",
+        "trust-incident",
+        "roles-assign",
+        "account-start"
+      ]
+    },
+    {
+      "slug": "account-export",
+      "title": "Exporting data if you leave",
+      "category": "account",
+      "roles": [
+        "owner"
+      ],
+      "journey": "scaling",
+      "summary": "Request exports of business records you need to retain, then revoke channels and seats.",
+      "body": [
+        "Use in-app export where available.",
+        "Email support@antarious.com with workspace name and export scope.",
+        "Revoke channel connections after you have what you need.",
+        "Remove teammate seats as part of offboarding."
+      ],
+      "bullets": [
+        "Privacy/Legal cover processing terms.",
+        "Audit exports may be separate from CRM exports.",
+        "Do not delay revoke on departing users.",
+        "Funding profile questions are separate from offboarding."
+      ],
+      "related": [
+        "trust-privacy",
+        "account-billing",
+        "account-support",
+        "trust-audit"
+      ]
+    },
+    {
+      "slug": "account-support",
+      "title": "How to get help",
+      "category": "account",
+      "roles": [
+        "owner",
+        "marketing",
+        "sales",
+        "finance"
+      ],
+      "journey": "troubleshooting",
+      "summary": "Help Centre for steps, Documentation for foundations, email for account-specific issues.",
+      "body": [
+        "Use this Help Centre when you have a symptom and need an article.",
+        "Use Documentation for how Freya and trust architecture work.",
+        "Use Comprehensive FAQ for long-form product questions.",
+        "Email support@antarious.com with workspace name, what you tried, what Freya prepared, and what you expected — screenshots help."
+      ],
+      "bullets": [
+        "support@antarious.com",
+        "Keep app.antarious.com open while you wait.",
+        "No chatbot wall as the only path.",
+        "Partnerships: partnerships@antarious.com / /company/partnerships"
+      ],
+      "related": [
+        "account-start",
+        "freya-overview",
+        "trust-pages",
+        "appr-queue"
+      ]
+    }
+  ],
+  "TREE": {
+    "q": "What brings you here today?",
+    "options": [
+      {
+        "label": "Something feels stuck or off",
+        "icon": "⚠",
+        "next": "stuck"
+      },
+      {
+        "label": "I'm trying to learn how something works",
+        "icon": "◐",
+        "next": "learn"
+      },
+      {
+        "label": "I need to change setup or roles",
+        "icon": "⚙",
+        "next": "change"
+      },
+      {
+        "label": "I have a trust, audit, or privacy question",
+        "icon": "§",
+        "next": "trust"
+      }
+    ]
+  },
+  "SUBTREES": {
+    "stuck": {
+      "q": "Where is the stickiness?",
+      "options": [
+        {
+          "label": "Nothing is sending / stuck on pending",
+          "icon": "⏸",
+          "result": "appr-pending"
+        },
+        {
+          "label": "Drafts feel off-brand or wrong",
+          "icon": "!",
+          "result": "posts-tone"
+        },
+        {
+          "label": "A channel disconnected",
+          "icon": "↯",
+          "result": "channels-disconnect"
+        },
+        {
+          "label": "Can't log in or missing access",
+          "icon": "✕",
+          "result": "account-access"
+        }
+      ]
+    },
+    "learn": {
+      "q": "What do you want to understand?",
+      "options": [
+        {
+          "label": "How approvals work",
+          "icon": "✓",
+          "result": "appr-overview"
+        },
+        {
+          "label": "What Freya and Home are",
+          "icon": "◎",
+          "result": "freya-overview"
+        },
+        {
+          "label": "Posts, Messages, Customers, or Money",
+          "icon": "☰",
+          "result": "freya-specialists"
+        },
+        {
+          "label": "Audit trail and who approved what",
+          "icon": "▤",
+          "result": "trust-audit"
+        }
+      ]
+    },
+    "change": {
+      "q": "What kind of change?",
+      "options": [
+        {
+          "label": "Connect or fix a channel",
+          "icon": "☍",
+          "result": "channels-connect"
+        },
+        {
+          "label": "Add a teammate or change roles",
+          "icon": "+",
+          "result": "roles-assign"
+        },
+        {
+          "label": "Separate money vs social approvers",
+          "icon": "$",
+          "result": "money-approvers"
+        },
+        {
+          "label": "Billing, seats, or plan",
+          "icon": "💳",
+          "result": "account-billing"
+        }
+      ]
+    },
+    "trust": {
+      "q": "What's the trust angle?",
+      "options": [
+        {
+          "label": "Human approval — can I turn it off?",
+          "icon": "🛡",
+          "result": "appr-no-toggle"
+        },
+        {
+          "label": "Audit trail after a send",
+          "icon": "▤",
+          "result": "trust-audit"
+        },
+        {
+          "label": "Roles and who can approve",
+          "icon": "👤",
+          "result": "roles-overview"
+        },
+        {
+          "label": "Security and customer data",
+          "icon": "🔒",
+          "result": "trust-security"
+        }
+      ]
+    }
+  }
+}

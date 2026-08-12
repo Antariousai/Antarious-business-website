@@ -8,7 +8,7 @@ import {
 
 export function FundingProfileStrip() {
   return (
-    <div className="card-shadow rounded-2xl border border-black/8 bg-white px-4 py-4 sm:px-6 sm:py-5">
+    <div className="card-shadow rounded-2xl border border-black/8 bg-white px-4 py-4 dark:border-white/10 dark:bg-[#121a26] sm:px-6 sm:py-5">
       <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between lg:gap-8">
         {/* Score + status */}
         <div className="flex items-center gap-4 sm:gap-5">
@@ -36,7 +36,7 @@ export function FundingProfileStrip() {
         </div>
 
         {/* Band meter */}
-        <div className="min-w-0 flex-1 lg:max-w-xs">
+        <div className="min-w-0 flex-1 lg:max-w-sm xl:max-w-md">
           <div className="flex h-2 overflow-hidden rounded-full bg-black/5">
             {fundingBands.map((band) => (
               <div
@@ -60,7 +60,7 @@ export function FundingProfileStrip() {
             return (
               <span
                 key={p.shortLabel}
-                className="inline-flex items-center gap-1.5 rounded-full border border-black/6 bg-page/60 px-2.5 py-1 text-[10px] font-semibold text-ink"
+                className="inline-flex items-center gap-1.5 rounded-full border border-black/6 bg-page/60 px-2.5 py-1 text-[10px] font-semibold text-ink dark:border-white/10 dark:bg-white/5"
               >
                 <span className={`h-1.5 w-1.5 rounded-full ${p.barColor}`} />
                 {p.shortLabel}

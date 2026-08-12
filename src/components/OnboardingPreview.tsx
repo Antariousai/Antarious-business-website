@@ -22,7 +22,7 @@ export function OnboardingPreview() {
             </h2>
             <p className="mt-4 leading-relaxed text-muted">
               No forms. No setup calls. Tell Freya your name, your business,
-              and what you want help with — she&apos;s ready on Today within a
+              and what you want help with — she&apos;s ready on Home within a
               minute.
             </p>
             <div className="mt-8 space-y-4">
@@ -30,7 +30,7 @@ export function OnboardingPreview() {
                 "What should I call you?",
                 "What's your business called?",
                 "What do you want most help with?",
-                "You're all set — Today is ready whenever you are.",
+                "You're all set — Home is ready whenever you are.",
               ].map((step, i) => (
                 <div key={step} className="flex items-center gap-3">
                   <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-navy text-xs font-bold text-white">

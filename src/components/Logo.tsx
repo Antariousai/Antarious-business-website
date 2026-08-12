@@ -1,35 +1,36 @@
+import Image from "next/image";
+
+const LOGO_ASPECT = 1024 / 238;
+
 type LogoVariant = "light" | "dark";
 
-const sources: Record<LogoVariant, { src: string; width: number; height: number }> = {
-  light: { src: "/logo-clean.png", width: 1024, height: 148 },
-  dark: { src: "/logo-dark.png", width: 1024, height: 148 },
+const LOGO_SRC: Record<LogoVariant, string> = {
+  dark: "/images/logo-antarious-dark.png",
+  light: "/images/logo-antarious-light.png",
 };
 
 export function Logo({
-  variant = "light",
-  height = 24,
+  variant = "dark",
+  height = 28,
+  className = "",
 }: {
   variant?: LogoVariant;
   height?: number;
+  className?: string;
 }) {
-  const { src, width, height: intrinsicHeight } = sources[variant];
-  const intrinsicWidth = Math.round((width / intrinsicHeight) * height);
+  const width = Math.round(height * LOGO_ASPECT);
+  const sized = !className.includes("h-");
 
   return (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img
-      src={src}
+    <Image
+      src={LOGO_SRC[variant]}
       alt="Antarious AI"
-      width={intrinsicWidth}
+      width={width}
       height={height}
-      className="block shrink-0"
-      style={{
-        height,
-        width: intrinsicWidth,
-        maxWidth: "none",
-        imageRendering: "auto",
-      }}
-      decoding="async"
+      priority
+      unoptimized
+      className={`block shrink-0 object-contain object-left ${className}`}
+      style={sized ? { height, width, maxWidth: "none" } : undefined}
     />
   );
 }

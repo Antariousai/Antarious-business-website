@@ -6,3 +6,5 @@ out
 extract-bundle*.js
 extract-output*.txt
 .vercel
+*.tsbuildinfo
+

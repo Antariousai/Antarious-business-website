@@ -12,7 +12,8 @@ export function ScreenshotFrame({
   priority = false,
   width = SCREENSHOT_WIDTH,
   height = SCREENSHOT_HEIGHT,
-  sizes = "(min-width: 1280px) 1152px, (min-width: 768px) 92vw, 100vw",
+  sizes = "(min-width: 1536px) 1400px, (min-width: 1024px) 92vw, 100vw",
+  className = "",
 }: {
   src: string;
   alt: string;
@@ -23,10 +24,11 @@ export function ScreenshotFrame({
   width?: number;
   height?: number;
   sizes?: string;
+  className?: string;
 }) {
   return (
     <div
-      className={`screenshot-frame screenshot-showcase overflow-hidden rounded-2xl border-2 bg-white sm:rounded-3xl ${borderClass}`}
+      className={`screenshot-frame screenshot-showcase w-full overflow-hidden rounded-2xl border-2 bg-white sm:rounded-3xl ${borderClass} ${className}`}
     >
       <div className="flex items-center justify-between gap-2 border-b border-black/5 bg-gradient-to-r from-[#f0f4f8] to-white px-4 py-2.5">
         <div className="flex gap-1.5">
@@ -45,7 +47,8 @@ export function ScreenshotFrame({
         alt={alt}
         width={width}
         height={height}
-        quality={90}
+        quality={100}
+        unoptimized
         sizes={sizes}
         priority={priority}
         className="screenshot-img block h-auto w-full"

@@ -1,127 +1,102 @@
 import type { ReactNode } from "react";
 import { Logo } from "@/components/Logo";
-
-const SITE_URL = "https://www.antarious.com";
+import { FreyaAvatar } from "@/components/FreyaAvatar";
+import { APP_URL, FINANCE_URL } from "@/data/demo";
 
 const columns = [
   {
+    title: "Product",
+    links: [
+      { label: "Features", href: "/#features" },
+      { label: "Funding", href: "/funding" },
+      { label: "FAQ", href: "/#faq" },
+      { label: "Get started free", href: APP_URL },
+    ],
+  },
+  {
     title: "Trust",
     links: [
-      {
-        label: "Human Approval",
-        href: `${SITE_URL}/trust/human-approval`,
-        description: "How approvals remain with designated human owners.",
-      },
-      {
-        label: "Audit Trail",
-        href: `${SITE_URL}/trust/audit-trail`,
-        description: "End-to-end logging of actions, context, and decisions.",
-      },
-      {
-        label: "Role-Based Control",
-        href: `${SITE_URL}/trust/role-based-control`,
-        description: "Access boundaries and permissions by role and function.",
-      },
-      {
-        label: "Security",
-        href: `${SITE_URL}/trust/security`,
-        description: "Controls, safeguards, and deployment security posture.",
-      },
+      { label: "Human Approval", href: "/trust/human-approval" },
+      { label: "Audit Trail", href: "/trust/audit-trail" },
+      { label: "Role-Based Control", href: "/trust/role-based-control" },
+      { label: "Security", href: "/trust/security" },
     ],
   },
   {
     title: "Company",
     links: [
-      {
-        label: "About",
-        href: `${SITE_URL}/company/about`,
-        description: "Who we are and what we are building.",
-      },
-      {
-        label: "Contact",
-        href: `${SITE_URL}/company/contact`,
-        description: "How to reach sales, support, and partnerships.",
-      },
-      {
-        label: "Partnerships",
-        href: `${SITE_URL}/company/partnerships`,
-        description: "Collaboration models for delivery and integration partners.",
-      },
-      {
-        label: "Legal",
-        href: `${SITE_URL}/company/legal`,
-        description: "Policy, terms, and governance-related notices.",
-      },
+      { label: "About", href: "/about" },
+      { label: "Contact", href: "/company/contact" },
+      { label: "Partnerships", href: "/company/partnerships" },
+      { label: "Legal", href: "/company/legal" },
     ],
   },
   {
     title: "Resources",
     links: [
-      {
-        label: "Documentation",
-        href: `${SITE_URL}/resources/documentation`,
-        description: "API reference, SDKs, and integration guides.",
-      },
-      {
-        label: "Help Centre",
-        href: `${SITE_URL}/resources/help-center`,
-        description: "FAQs, guides, and 24/7 support resources.",
-      },
-      {
-        label: "FAQ",
-        href: `${SITE_URL}/faq/comprehensive`,
-        description: "Answers on deployment, governance, integrations, and Freya.",
-      },
+      { label: "Documentation", href: "/resources/documentation" },
+      { label: "Help Centre", href: "/resources/help-center" },
+      { label: "Comprehensive FAQ", href: "/faq/comprehensive" },
+      { label: "Finance", href: FINANCE_URL },
     ],
   },
 ];
 
 function FooterHeading({ children }: { children: ReactNode }) {
   return (
-    <h3 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-light">
-      {children}
-    </h3>
+    <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-muted-light">{children}</p>
   );
 }
 
-export function Footer() {
+export function Footer({ className = "" }: { className?: string }) {
+  const year = new Date().getFullYear();
+
   return (
-    <footer className="border-t border-black/5 bg-white px-5 py-14 sm:px-8 sm:py-16">
-      <div className="mx-auto max-w-[1400px]">
-        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4 xl:gap-10">
-          <div>
-            <a href="/">
-              <Logo variant="dark" height={22} />
+    <footer className={`site-footer ${className}`}>
+      <div className="site-footer__glow" aria-hidden />
+      <div className="site-container relative">
+        <div className="flex flex-col gap-7 lg:flex-row lg:items-start lg:justify-between lg:gap-12">
+          <div className="max-w-[20rem] shrink-0">
+            <a href="/" className="inline-flex items-center gap-3">
+              <Logo variant="dark" className="h-6 w-auto dark:hidden" />
+              <Logo variant="light" className="hidden h-6 w-auto dark:block" />
             </a>
-            <p className="mt-4 max-w-[240px] text-sm leading-relaxed text-muted">
-              The easiest marketing and sales tool — Freya does it all, you just approve.
-            </p>
+
+            <div className="mt-3 flex items-start gap-2.5">
+              <FreyaAvatar size={36} className="shrink-0 ring-2 ring-cyan/20 shadow-sm" />
+              <p className="min-w-0 pt-0.5 text-[13px] leading-snug text-muted">
+                Marketing, sales, and finance in one place — with human approval before anything goes out.
+              </p>
+            </div>
           </div>
 
-          {columns.map((column) => (
-            <div key={column.title}>
-              <FooterHeading>{column.title}</FooterHeading>
-              <ul className="mt-4 space-y-4">
-                {column.links.map((link) => (
-                  <li key={link.label}>
-                    <a href={link.href} className="group block">
-                      <span className="text-sm font-semibold text-ink transition-colors group-hover:text-cyan-bright">
+          <div className="grid w-fit grid-cols-2 gap-x-8 gap-y-6 sm:grid-cols-4 sm:gap-x-10 lg:ml-auto">
+            {columns.map((column) => (
+              <div key={column.title} className="min-w-[7.25rem]">
+                <FooterHeading>{column.title}</FooterHeading>
+                <ul className="mt-2.5 space-y-1.5">
+                  {column.links.map((link) => (
+                    <li key={link.label}>
+                      <a
+                        href={link.href}
+                        className="text-sm text-muted transition-colors hover:text-ink dark:hover:text-white"
+                        {...(link.href.startsWith("http")
+                          ? { target: "_blank", rel: "noopener noreferrer" }
+                          : {})}
+                      >
                         {link.label}
-                      </span>
-                      <span className="mt-0.5 block text-xs leading-relaxed text-muted">
-                        {link.description}
-                      </span>
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
         </div>
 
-        <div className="mt-14 border-t border-black/8 pt-8 text-center">
-          <p className="text-xs text-muted">
-            Copyright © {new Date().getFullYear()} Antarious AI
+        <div className="mt-7 border-t border-black/6 pt-4 text-center dark:border-white/8">
+          <p className="text-xs text-muted-light">
+            Copyright © {year} Antarious AI.
           </p>
         </div>
       </div>

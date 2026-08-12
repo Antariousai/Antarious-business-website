@@ -21,11 +21,11 @@ const contrast = [
 
 export function WhyAntarious() {
   return (
-    <section id="why" className="relative overflow-hidden bg-white px-5 py-16 sm:px-8 sm:py-20">
+    <section id="why" className="site-section bg-white">
       <div className="pointer-events-none absolute -left-24 top-1/2 h-80 w-80 -translate-y-1/2 rounded-full bg-cyan/6 blur-3xl" />
 
-      <div className="relative mx-auto max-w-6xl">
-        <div className="mx-auto max-w-2xl text-center">
+      <div className="site-container">
+        <div className="site-heading">
           <SectionEyebrow>Why Antarious</SectionEyebrow>
           <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
             Stop doing marketing and sales{" "}

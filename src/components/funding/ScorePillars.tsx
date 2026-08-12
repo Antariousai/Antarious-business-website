@@ -2,71 +2,68 @@ import { SectionEyebrow } from "@/components/SectionEyebrow";
 import { FundingProfileStrip } from "@/components/funding/FundingProfileStrip";
 import { fundingPillars } from "@/data/fundingProfile";
 
+const pillarSummaries: Record<string, string> = {
+  "Sales momentum": "Live orders and revenue",
+  "Cash flow capacity": "Operating surplus from real cash flow",
+  "Growth trajectory": "New customers and rising sales",
+  "Operational strength": "Fulfilling orders and keeping customers happy",
+  "Business activity": "Consistent use of Antarious AI",
+  "Payment discipline": "On-time invoices and low overdue balances",
+};
+
 export function ScorePillars() {
   return (
-    <section id="scoring" className="relative overflow-hidden bg-page px-5 py-16 sm:px-8 sm:py-20">
+    <section id="scoring" className="site-section bg-page">
       <div className="section-glow pointer-events-none absolute inset-0" />
-      <div className="relative mx-auto max-w-6xl">
-        <div className="mx-auto max-w-2xl text-center">
-          <SectionEyebrow>Prospective scoring</SectionEyebrow>
-          <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
-            We look at where you&apos;re{" "}
-            <span className="text-gradient-cyan">going — not where you&apos;ve been</span>
+      <div className="site-container">
+        <div className="site-heading">
+          <SectionEyebrow>Your funding profile</SectionEyebrow>
+          <h2 className="mt-3 text-[1.625rem] font-extrabold tracking-tight text-ink sm:text-4xl">
+            Built from live activity —{" "}
+            <span className="text-gradient-cyan">not old credit files</span>
           </h2>
-          <p className="mt-4 text-lg text-muted">
-            Traditional finance is retrospective. Antarious Finance is prospective — your
-            funding profile is built from live business activity, not old credit history.
+          <p className="mt-3 text-[0.9375rem] text-muted sm:text-lg">
+            Six signals update as you run your business in Antarious AI.
           </p>
         </div>
 
-        <div className="mt-10">
+        <div className="mt-8">
           <FundingProfileStrip />
         </div>
 
-        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {fundingPillars.map((pillar, i) => {
+        <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {fundingPillars.map((pillar) => {
             const pct = Math.round((pillar.value / pillar.max) * 100);
             return (
-              <div
+              <li
                 key={pillar.title}
-                className={`card-shadow relative rounded-2xl border p-6 transition-transform hover:-translate-y-1 ${pillar.tint} ${
-                  i === 4 ? "sm:col-span-2 lg:col-span-1" : ""
-                }`}
+                className={`card-shadow flex items-start gap-3 rounded-2xl border border-black/8 p-4 dark:border-white/10 ${pillar.tint}`}
               >
-                <span className="absolute left-4 top-4 text-xs font-bold text-muted/40">
-                  {String(i + 1).padStart(2, "0")}
+                <span
+                  className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-lg ${pillar.icon}`}
+                  aria-hidden
+                >
+                  {pillar.emoji}
                 </span>
-                <div className="relative mx-auto w-fit sm:mx-0">
-                  <div
-                    className={`flex h-14 w-14 items-center justify-center rounded-2xl text-2xl ${pillar.icon}`}
-                  >
-                    {pillar.emoji}
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center justify-between gap-2">
+                    <h3 className="text-sm font-bold text-ink">{pillar.title}</h3>
+                    <span className="shrink-0 text-xs font-bold text-ink">{pct}%</span>
                   </div>
-                  <span
-                    className={`absolute -right-1 -top-1 h-2.5 w-2.5 rounded-full ring-2 ring-white ${pillar.dot}`}
-                  />
-                </div>
-                <h3 className="mt-4 text-lg font-bold text-ink">{pillar.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted">{pillar.description}</p>
-                <div className="mt-4 border-t border-black/5 pt-4">
-                  <div className="mb-1.5 flex items-center justify-between text-xs">
-                    <span className="font-semibold text-ink">Signal strength</span>
-                    <span className="font-bold text-ink">
-                      {pillar.value}
-                      <span className="font-normal text-muted-light">/{pillar.max}</span>
-                    </span>
-                  </div>
-                  <div className="h-2 overflow-hidden rounded-full bg-black/5">
+                  <p className="mt-1 text-xs leading-relaxed text-muted">
+                    {pillarSummaries[pillar.title]}
+                  </p>
+                  <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-black/5 dark:bg-white/10">
                     <div
-                      className={`h-2 rounded-full ${pillar.barColor}`}
+                      className={`h-full rounded-full ${pillar.barColor}`}
                       style={{ width: `${pct}%` }}
                     />
                   </div>
                 </div>
-              </div>
+              </li>
             );
           })}
-        </div>
+        </ul>
       </div>
     </section>
   );

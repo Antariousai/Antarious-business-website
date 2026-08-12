@@ -3,8 +3,7 @@ const loop = [
     step: "01",
     brand: "Antarious AI",
     title: "Run your business",
-    description:
-      "Freya handles marketing, sales, and money. Every order, sale, and customer interaction feeds your live business profile.",
+    description: "Freya handles marketing, sales, and money. Every sale and invoice feeds your live profile.",
     emoji: "✨",
     icon: "icon-pill-cyan",
     accent: "text-cyan",
@@ -16,8 +15,7 @@ const loop = [
     step: "02",
     brand: "Funding profile",
     title: "Your score builds live",
-    description:
-      "Sales momentum, cash flow capacity, and growth trajectory form a prospective funding profile — updated as you operate.",
+    description: "Sales, cash flow, and growth form a forward-looking funding profile — updated as you operate.",
     emoji: "📈",
     icon: "icon-pill-orange",
     accent: "text-orange",
@@ -28,9 +26,8 @@ const loop = [
   {
     step: "03",
     brand: "Antarious Finance",
-    title: "Access capital",
-    description:
-      "Working capital, invoice financing, or growth funding — sized to what your business can support and ready when you are.",
+    title: "Get funded",
+    description: "Working capital, invoice financing, or growth funding — when your profile is ready.",
     emoji: "🏦",
     icon: "icon-pill-green",
     accent: "text-green",
@@ -44,48 +41,34 @@ export function FundingLoop() {
   return (
     <section
       id="how-it-works"
-      className="payoff-section relative overflow-hidden px-5 py-20 sm:px-8 sm:py-24"
+      className="payoff-section site-section-payoff"
     >
       <div className="pointer-events-none absolute inset-0">
         <div className="absolute -left-32 top-1/4 h-96 w-96 rounded-full bg-cyan/15 blur-3xl" />
         <div className="absolute -right-32 top-1/3 h-96 w-96 rounded-full bg-green/12 blur-3xl" />
-        <div className="absolute inset-x-0 top-[18%] h-px bg-gradient-to-r from-transparent via-white/20 to-transparent" />
+        <div className="absolute inset-x-0 top-[18%] h-px bg-gradient-to-r from-transparent via-black/8 to-transparent dark:via-white/20" />
       </div>
 
-      <div className="relative mx-auto max-w-6xl">
-        <div className="mx-auto max-w-2xl text-center">
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-cyan backdrop-blur-sm">
-            The loop
+      <div className="site-container">
+        <div className="site-heading">
+          <span className="inline-flex items-center gap-2 rounded-full border border-black/8 bg-white px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-cyan-bright shadow-sm dark:border-white/15 dark:bg-white/10 dark:text-cyan dark:shadow-none">
+            How it works
           </span>
-          <h2 className="mt-5 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
-            Run the business.{" "}
-            <span className="text-gradient-cyan">Unlock the funding.</span>
+          <h2 className="mt-5 text-[1.625rem] font-extrabold tracking-tight text-ink sm:text-4xl dark:text-white">
+            Three steps to{" "}
+            <span className="text-gradient-cyan">collateral-free funding</span>
           </h2>
-          <p className="mt-4 text-lg text-white/65">
-            Every sale, invoice, and customer interaction in Antarious AI strengthens your
-            funding profile — automatically.
+          <p className="mt-3 text-[0.9375rem] text-muted sm:mt-4 sm:text-lg dark:text-white/65">
+            Use Antarious AI as normal. Your funding profile builds itself — no forms, no collateral.
           </p>
         </div>
 
-        <div className="relative mt-14 md:mt-16">
-          <div
-            className="payoff-connector pointer-events-none absolute top-14 right-[16.67%] left-[16.67%] hidden h-px md:block"
-            aria-hidden
-          />
-
-          <div className="grid gap-6 md:grid-cols-3 md:gap-5">
-            {loop.map((item, i) => (
+        <div className="relative mt-10 md:mt-14">
+          <div className="grid gap-4 md:grid-cols-3 md:gap-4 lg:gap-5">
+            {loop.map((item) => (
               <div key={item.brand} className="group relative">
-                {i < loop.length - 1 && (
-                  <span
-                    className="pointer-events-none absolute top-14 -right-3 z-10 hidden -translate-y-1/2 text-xl text-white/25 md:block"
-                    aria-hidden
-                  >
-                    →
-                  </span>
-                )}
                 <div
-                  className={`payoff-step-card relative h-full overflow-hidden rounded-2xl p-6 transition-all duration-300 group-hover:-translate-y-1 sm:p-7 ${item.glow}`}
+                  className={`payoff-step-card relative h-full overflow-hidden rounded-2xl p-5 transition-all duration-300 group-hover:-translate-y-1 sm:p-6 ${item.glow}`}
                 >
                   <div
                     className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${item.bar}`}
@@ -93,7 +76,7 @@ export function FundingLoop() {
                   />
                   <div className="flex items-center justify-between">
                     <span
-                      className={`flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-xs font-bold text-white ring-1 ${item.ring}`}
+                      className={`flex h-8 w-8 items-center justify-center rounded-full bg-black/5 text-xs font-bold text-ink ring-1 ring-black/8 sm:h-9 sm:w-9 dark:bg-white/10 dark:text-white dark:ring-white/10 ${item.ring}`}
                     >
                       {item.step}
                     </span>
@@ -102,12 +85,12 @@ export function FundingLoop() {
                     </span>
                   </div>
                   <div
-                    className={`mt-5 flex h-14 w-14 items-center justify-center rounded-2xl text-2xl ring-2 ring-white/10 transition-transform duration-300 group-hover:scale-105 ${item.icon}`}
+                    className={`mt-4 flex h-12 w-12 items-center justify-center rounded-2xl text-xl ring-2 ring-black/8 transition-transform duration-300 group-hover:scale-105 dark:ring-white/10 sm:mt-5 sm:h-14 sm:w-14 sm:text-2xl ${item.icon}`}
                   >
                     {item.emoji}
                   </div>
-                  <h3 className="mt-5 text-xl font-bold text-white">{item.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-white/60">{item.description}</p>
+                  <h3 className="mt-4 text-lg font-bold text-ink dark:text-white sm:mt-5 sm:text-xl">{item.title}</h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-muted dark:text-white/60">{item.description}</p>
                 </div>
               </div>
             ))}

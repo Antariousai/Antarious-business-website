@@ -4,10 +4,13 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "dev:clean": "node -e \"require('fs').rmSync('.next',{recursive:true,force:true})\" && next dev",
     "build": "next build",
     "start": "next start",
     "polish-images": "node scripts/polish-images.mjs",
-    "upscale-screenshots": "node scripts/upscale-app-screenshots.mjs"
+    "upscale-screenshots": "node scripts/upscale-app-screenshots.mjs",
+    "process-freya-poses": "node scripts/process-freya-poses.mjs",
+    "build-brand-assets": "node scripts/build-brand-assets.mjs"
   },
   "dependencies": {
     "next": "^15.2.4",

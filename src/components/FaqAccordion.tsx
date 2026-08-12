@@ -37,7 +37,7 @@ export function FaqAccordion({
 
   return (
     <div
-      className={`divide-y divide-black/8 rounded-2xl border border-black/8 bg-white card-shadow ${className}`}
+      className={`divide-y divide-black/8 rounded-2xl border border-black/8 bg-white card-shadow dark:divide-white/8 dark:border-white/8 dark:bg-surface ${className}`}
     >
       {items.map((faq, i) => {
         const isOpen = openIndex === i;
@@ -46,17 +46,19 @@ export function FaqAccordion({
 
         return (
           <div key={faq.question}>
-            <button
-              id={buttonId}
-              type="button"
-              className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left"
-              onClick={() => setOpenIndex(isOpen ? -1 : i)}
-              aria-expanded={isOpen}
-              aria-controls={panelId}
-            >
-              <span className="text-base font-semibold text-ink">{faq.question}</span>
-              <Chevron open={isOpen} />
-            </button>
+            <h3 className="m-0 text-base font-semibold">
+              <button
+                id={buttonId}
+                type="button"
+                className="flex w-full items-center justify-between gap-3 px-4 py-4 text-left text-sm font-semibold text-ink sm:gap-4 sm:px-6 sm:py-5 sm:text-base"
+                onClick={() => setOpenIndex(isOpen ? -1 : i)}
+                aria-expanded={isOpen}
+                aria-controls={panelId}
+              >
+                <span>{faq.question}</span>
+                <Chevron open={isOpen} />
+              </button>
+            </h3>
             <div
               id={panelId}
               role="region"
@@ -66,7 +68,7 @@ export function FaqAccordion({
               }`}
             >
               <div className="overflow-hidden">
-                <div className="px-6 pb-5 text-sm leading-relaxed text-muted">{faq.answer}</div>
+                <div className="px-4 pb-4 text-sm leading-relaxed text-muted sm:px-6 sm:pb-5">{faq.answer}</div>
               </div>
             </div>
           </div>

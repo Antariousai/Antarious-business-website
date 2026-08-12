@@ -1,8 +1,7 @@
 "use client";
 
 import { FreyaAvatar } from "@/components/FreyaAvatar";
-
-const APP_URL = "https://freya.antarious.com";
+import { APP_URL } from "@/data/demo";
 
 export function FreyaWidget() {
   return (

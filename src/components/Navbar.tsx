@@ -3,7 +3,8 @@
 import { useEffect, useLayoutEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { Logo } from "@/components/Logo";
-import { APP_URL } from "@/data/demo";
+import { useTheme } from "@/components/ThemeProvider";
+import { APP_URL, LOGIN_URL } from "@/data/demo";
 
 const NAV_HEIGHT = 72;
 
@@ -25,8 +26,12 @@ function isNavbarScrolled() {
 
 export function Navbar() {
   const pathname = usePathname();
+  const { theme } = useTheme();
+  const isHome = pathname === "/";
+  const isFunding = pathname === "/funding";
+  const isAppShell = isHome || isFunding;
   const [onHero, setOnHero] = useState(false);
-  const [heroTheme, setHeroTheme] = useState<"vibrant" | "dark">("dark");
+  const [heroTheme, setHeroTheme] = useState<"vibrant" | "dark">(isHome ? "vibrant" : "dark");
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -52,12 +57,22 @@ export function Navbar() {
     };
   }, [pathname]);
 
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [open]);
+
   const lightHero = onHero && heroTheme === "vibrant";
   const darkHero = onHero && heroTheme === "dark";
+  const logoVariant =
+    theme === "dark" || (darkHero && !isHome) ? "light" : "dark";
+  const mobileLogoVariant: "light" | "dark" = theme === "dark" ? "light" : "dark";
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-[100] transition-all duration-300 ${
+      className={`fixed inset-x-0 top-0 z-[100] pt-[env(safe-area-inset-top,0px)] transition-all duration-300 max-md:border-black/8 max-md:bg-white max-md:shadow-sm dark:max-md:border-white/8 dark:max-md:bg-surface dark:max-md:shadow-md dark:max-md:shadow-black/20 ${
         lightHero
           ? scrolled
             ? "border-b border-black/8 shadow-sm"
@@ -69,7 +84,7 @@ export function Navbar() {
     >
       {lightHero && (
         <div
-          className={`absolute inset-0 transition-all duration-300 ${
+          className={`absolute inset-0 transition-all duration-300 max-md:hidden ${
             scrolled ? "nav-hero-light-scrolled" : "nav-hero-light"
           }`}
           aria-hidden
@@ -77,7 +92,7 @@ export function Navbar() {
       )}
       {darkHero && (
         <div
-          className={`absolute inset-0 transition-all duration-300 ${
+          className={`absolute inset-0 transition-all duration-300 max-md:hidden ${
             scrolled
               ? "freya-gradient-surface-scrolled shadow-lg shadow-black/15 nav-hero-scrolled"
               : "freya-gradient-surface nav-hero"
@@ -86,16 +101,21 @@ export function Navbar() {
         />
       )}
       <div className="relative">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 sm:px-8">
-          <a href="/" className="flex items-center">
-            <Logo variant={darkHero ? "light" : "dark"} height={22} />
+        <div className="site-container relative flex items-center justify-between py-3 sm:py-4 max-md:justify-center">
+          <a href="/" className="relative z-10 flex items-center max-md:mx-auto" aria-label="Antarious AI home">
+            <Logo variant={mobileLogoVariant} className="h-6 w-auto sm:h-7 md:hidden" />
+            <Logo variant={logoVariant} className="hidden h-6 w-auto sm:h-7 md:block" />
           </a>
 
-          <nav className="hidden items-center gap-8 md:flex">
+          <nav
+            className="absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 items-center gap-6 lg:gap-8 md:flex"
+            aria-label="Primary"
+          >
             {[
+              { label: "Home", href: "/#hero" },
               { label: "Features", href: "/#features" },
-              { label: "Why Antarious", href: "/#why" },
               { label: "Funding", href: "/funding" },
+              { label: "FAQ", href: "/#faq" },
             ].map((link) => (
               <a
                 key={link.label}
@@ -111,9 +131,9 @@ export function Navbar() {
             ))}
           </nav>
 
-          <div className="hidden items-center gap-3 md:flex">
+          <div className="relative z-10 hidden items-center gap-3 md:flex">
             <a
-              href={APP_URL}
+              href={LOGIN_URL}
               className={
                 darkHero
                   ? "rounded-full px-4 py-2 text-sm font-semibold text-white/85 transition-colors hover:text-white"
@@ -130,47 +150,52 @@ export function Navbar() {
             </a>
           </div>
 
-          <button
-            type="button"
-            className={
-              darkHero
-                ? "flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/8 md:hidden"
-                : "flex h-10 w-10 items-center justify-center rounded-xl border border-black/10 bg-black/5 md:hidden"
-            }
-            onClick={() => setOpen(!open)}
-            aria-label="Menu"
-          >
-            <svg
-              className={`h-5 w-5 ${darkHero ? "text-white" : "text-ink"}`}
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
+          {!isAppShell && (
+            <button
+              type="button"
+              className={
+                darkHero && !lightHero
+                  ? "flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/8 md:hidden"
+                  : "flex h-10 w-10 items-center justify-center rounded-xl border border-black/10 bg-black/5 md:hidden"
+              }
+              onClick={() => setOpen(!open)}
+              aria-label="Menu"
             >
-              {open ? (
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-              ) : (
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-              )}
-            </svg>
-          </button>
+              <svg
+                className={`h-5 w-5 ${darkHero && !lightHero ? "text-white" : "text-ink"}`}
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                {open ? (
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                ) : (
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+                )}
+              </svg>
+            </button>
+          )}
         </div>
 
-        {open && (
+        {open && !isAppShell && (
           <div
-            className={`border-t px-5 py-4 md:hidden ${
-              darkHero ? "border-white/10 bg-sidebar/95" : "border-black/8 bg-page"
+            className={`site-container border-t py-4 md:hidden ${
+              lightHero || !darkHero
+                ? "border-black/8 bg-white dark:border-white/8 dark:bg-surface"
+                : "border-white/10 bg-sidebar/95"
             }`}
           >
             {[
+              { label: "Home", href: "/#hero" },
               { label: "Features", href: "/#features" },
-              { label: "Why Antarious", href: "/#why" },
               { label: "Funding", href: "/funding" },
+              { label: "FAQ", href: "/#faq" },
             ].map((link) => (
               <a
                 key={link.label}
                 href={link.href}
-                className={`block rounded-xl px-3 py-2.5 text-sm font-medium ${
-                  darkHero ? "text-white/85" : "text-ink"
+                className={`block rounded-xl px-3 py-3 text-sm font-medium ${
+                  lightHero || !darkHero ? "text-ink" : "text-white/85"
                 }`}
                 onClick={() => setOpen(false)}
               >
@@ -178,8 +203,20 @@ export function Navbar() {
               </a>
             ))}
             <a
+              href={LOGIN_URL}
+              className={`mt-3 block rounded-full px-4 py-3 text-center text-sm font-semibold ${
+                lightHero || !darkHero
+                  ? "border border-black/10 text-ink"
+                  : "border border-white/20 text-white/90"
+              }`}
+              onClick={() => setOpen(false)}
+            >
+              Log in
+            </a>
+            <a
               href={APP_URL}
-              className="mt-3 block rounded-full bg-gradient-to-r from-cyan-bright to-cyan py-3 text-center text-sm font-bold text-white"
+              className="mt-2 block rounded-full bg-gradient-to-r from-cyan-bright to-cyan py-3 text-center text-sm font-bold text-white"
+              onClick={() => setOpen(false)}
             >
               Get started →
             </a>

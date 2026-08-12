@@ -9,14 +9,14 @@ const signals = [
 
 export function FundingShowcase() {
   return (
-    <section className="relative overflow-hidden bg-sidebar px-5 py-16 sm:px-8 sm:py-20">
+    <section className="site-section bg-sidebar">
       <div className="hero-glow pointer-events-none absolute inset-0" />
       <div className="pointer-events-none absolute -left-32 top-1/4 h-72 w-72 rounded-full bg-cyan/15 blur-3xl" />
       <div className="pointer-events-none absolute -right-32 bottom-1/4 h-72 w-72 rounded-full bg-green/12 blur-3xl" />
 
-      <div className="relative mx-auto max-w-6xl">
-        <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
-          <div className="order-2 lg:order-1">
+      <div className="site-container">
+        <div className="site-split-reverse">
+          <div className="site-shot">
             <div className="animate-float">
               <ScreenshotFrame
                 src="/screenshots/funding-live-data.png"
@@ -26,10 +26,11 @@ export function FundingShowcase() {
                 label="Reports"
                 labelClass="bg-green/15 text-green border border-green/25"
                 borderClass="border-green/20"
-                sizes="(min-width: 1024px) 560px, 92vw"
+                sizes="(min-width: 1536px) 1400px, (min-width: 1024px) 68vw, 100vw"
+                className="w-full"
               />
             </div>
-            <div className="mt-4 flex flex-wrap justify-center gap-2 lg:justify-start">
+            <div className="mt-4 flex flex-wrap gap-2 lg:justify-start">
               {signals.map((s) => (
                 <span
                   key={s.label}
@@ -41,7 +42,7 @@ export function FundingShowcase() {
             </div>
           </div>
 
-          <div className="order-1 text-center lg:order-2 lg:text-left">
+          <div className="site-copy-start text-center lg:text-left">
             <SectionEyebrow onDark>Live data</SectionEyebrow>
             <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
               Your business already tells the{" "}
@@ -53,7 +54,7 @@ export function FundingShowcase() {
               Antarious AI.
             </p>
 
-            <div className="mt-8 space-y-4">
+            <div className="mt-6 space-y-3 lg:mt-8">
               {[
                 {
                   icon: "📊",

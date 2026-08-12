@@ -1,52 +1,57 @@
 import type { Metadata } from "next";
 import { Navbar } from "@/components/Navbar";
+import { MobileBottomNav } from "@/components/MobileBottomNav";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { Footer } from "@/components/Footer";
-import { FreyaWidget } from "@/components/FreyaWidget";
 import { FundingHero } from "@/components/funding/FundingHero";
-import { FundingStats } from "@/components/funding/FundingStats";
-import { FundingMarquee } from "@/components/funding/FundingMarquee";
-import { FundingShowcase } from "@/components/funding/FundingShowcase";
-import { BanksContrast } from "@/components/funding/BanksContrast";
 import { FundingLoop } from "@/components/funding/FundingLoop";
+import { BanksContrast } from "@/components/funding/BanksContrast";
 import { FundingSolutions } from "@/components/funding/FundingSolutions";
 import { ScorePillars } from "@/components/funding/ScorePillars";
-import { FundingJourney } from "@/components/funding/FundingJourney";
-import { FundingFaq } from "@/components/funding/FundingFaq";
+import { FundingFaq, fundingFaqs } from "@/components/funding/FundingFaq";
 import { FundingCta } from "@/components/funding/FundingCta";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbJsonLd, createPageMetadata, faqPageJsonLd } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: "Antarious Finance — Collateral-free funding for growing businesses",
   description:
     "Prospective, collateral-free funding based on live business activity — not old credit history. Working capital, invoice financing, and growth capital via Antarious Finance.",
-  openGraph: {
-    title: "Antarious Finance — Collateral-free funding for growing businesses",
-    description:
-      "Traditional finance looks backward. Antarious Finance looks forward — funding based on where your business is going.",
-    url: "https://www.antarious.com/funding",
-    siteName: "Antarious AI",
-    type: "website",
-  },
-};
+  path: "/funding",
+  keywords: [
+    "business funding",
+    "collateral-free funding",
+    "invoice financing",
+    "Antarious Finance",
+    "working capital for SMBs",
+  ],
+});
 
 export default function FundingPage() {
   return (
     <>
+      <JsonLd
+        data={[
+          breadcrumbJsonLd([
+            { name: "Home", path: "/" },
+            { name: "Funding", path: "/funding" },
+          ]),
+          faqPageJsonLd(fundingFaqs),
+        ]}
+      />
       <Navbar />
-      <main>
+      <main id="main-content" className="mobile-app-main mobile-app-funding">
         <FundingHero />
-        <FundingStats />
-        <FundingMarquee />
-        <BanksContrast />
         <FundingLoop />
-        <FundingShowcase />
+        <BanksContrast />
         <FundingSolutions />
         <ScorePillars />
-        <FundingJourney />
         <FundingFaq />
         <FundingCta />
       </main>
-      <Footer />
-      <FreyaWidget />
+      <Footer className="max-md:pb-[calc(4.25rem+env(safe-area-inset-bottom,0px))]" />
+      <ThemeToggle />
+      <MobileBottomNav />
     </>
   );
 }

@@ -1,8 +1,9 @@
-export const APP_URL = "https://freya.antarious.com";
+export const APP_URL = "https://app.antarious.com";
+export const LOGIN_URL = "https://app.antarious.com/login";
 export const FINANCE_URL = "https://antarious.finance";
 
 export const navModules = [
-  { id: "today", label: "Today", sub: "What needs you", path: "/today" },
+  { id: "home", label: "Home", sub: "What needs you", path: "/home" },
   { id: "posts", label: "Posts", sub: "Posts & calendar", path: "/posts" },
   { id: "campaigns", label: "Campaigns", sub: "Your next push", path: "/campaigns" },
   { id: "leads", label: "Interested people", sub: "People to follow up", path: "/interested-people" },
@@ -189,7 +190,7 @@ export const pillars = [
     accent: "text-orange",
   },
   {
-    title: "Today",
+    title: "Home",
     subtitle: "One command center",
     description: "Everything waiting for your OK — posts, messages, invoices, leads, and tasks — in one Freya-powered digest.",
     gradient: "from-cyan-bright to-cyan",

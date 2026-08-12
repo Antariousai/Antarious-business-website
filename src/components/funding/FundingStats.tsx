@@ -35,9 +35,9 @@ const stats = [
 
 export function FundingStats() {
   return (
-    <section className="relative overflow-hidden border-b border-black/5 bg-page px-5 py-10 sm:px-8 sm:py-12">
+    <section className="site-section-compact border-b border-black/5 bg-page">
       <div className="section-glow pointer-events-none absolute inset-0" />
-      <div className="relative mx-auto grid max-w-6xl grid-cols-2 gap-4 lg:grid-cols-4">
+      <div className="site-container grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         {stats.map((stat) => (
           <div
             key={stat.label}

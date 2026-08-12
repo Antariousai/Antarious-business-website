@@ -35,10 +35,15 @@ async function upscale(fileName) {
       kernel: sharp.kernel.lanczos3,
       withoutEnlargement: false,
     });
+  } else {
+    pipeline = pipeline.resize(TARGET_WIDTH, null, {
+      kernel: sharp.kernel.lanczos3,
+      withoutEnlargement: true,
+    });
   }
 
   await pipeline
-    .sharpen({ sigma: 0.85, m1: 0.7, m2: 0.4, x1: 2, y2: 10, y3: 20 })
+    .sharpen({ sigma: 1.1, m1: 0.85, m2: 0.5, x1: 2, y2: 12, y3: 24 })
     .png({ compressionLevel: 3, quality: 100, effort: 10, palette: false })
     .toFile(`${filePath}.tmp`);
 
